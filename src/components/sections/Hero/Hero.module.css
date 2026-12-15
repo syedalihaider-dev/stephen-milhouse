@@ -1,0 +1,275 @@
+.hero {
+  position: relative;
+  background: var(--ink);
+}
+
+/* Scroll-driven layout (motion on): a tall chapter with a sticky stage. */
+:global(html[data-motion="on"]) .hero {
+  height: 240svh;
+}
+
+.stage {
+  position: relative;
+  height: 100svh;
+  min-height: 620px;
+  overflow: clip;
+  isolation: isolate;
+}
+
+:global(html[data-motion="on"]) .stage {
+  position: sticky;
+  top: 0;
+}
+
+/* The light the book stands in: warm from below-centre, night above. */
+.atmos {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(38% 46% at 50% 54%, rgb(184 149 90 / 0.2), transparent 70%),
+    radial-gradient(60% 50% at 50% 50%, rgb(58 42 92 / 0.28), transparent 75%),
+    radial-gradient(120% 80% at 50% -10%, var(--night-3), transparent 60%),
+    linear-gradient(180deg, var(--night) 0%, var(--ink) 100%);
+}
+
+/* A horizon through the middle of the frame, behind everything. */
+.atmos::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 55%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(216 191 140 / 0.35) 30%, rgb(216 191 140 / 0.35) 70%, transparent);
+}
+
+/* ---------- The headline ---------- */
+.title {
+  position: absolute;
+  z-index: 1;
+  inset: calc(var(--header-h) + 1.5svh) var(--edge-r) 15svh var(--gutter);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-family: var(--font-serif);
+  text-transform: uppercase;
+  line-height: 0.82;
+  letter-spacing: -0.02em;
+}
+
+.l1,
+.l3 {
+  display: block;
+  font-size: min(10.4vw, 17svh);
+}
+
+.l1 {
+  align-self: flex-start;
+}
+
+.l3 {
+  align-self: flex-end;
+}
+
+.mask {
+  display: inline-block;
+  overflow: clip;
+  overflow-clip-margin: 0.12em;
+  padding-top: 0.06em;
+}
+
+.mask [data-w] {
+  display: inline-block;
+}
+
+.god {
+  display: block;
+  align-self: center;
+  font-size: min(27vw, 44svh);
+  line-height: 0.78;
+  font-style: italic;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  transform-origin: 50% 50%;
+}
+
+.godInner {
+  display: inline-block;
+  padding-inline: 0.06em;
+  background: linear-gradient(180deg, #f1dfb5 0%, #c9a467 48%, #8a6a42 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- The book (in front of GOD) ---------- */
+.object {
+  position: absolute;
+  z-index: 2;
+  inset: calc(var(--header-h) + 1.5svh) var(--edge-r) 15svh var(--gutter);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.object > div:first-child {
+  inset: -12% -20%;
+}
+
+.cssBook {
+  will-change: transform;
+}
+
+.cssBook > div {
+  --book-h: calc((100svh - var(--header-h) - 16.5svh) * 0.58);
+}
+
+/* ---------- Furniture ---------- */
+.byline {
+  position: absolute;
+  z-index: 3;
+  top: calc(var(--header-h) + 3.5svh);
+  right: var(--edge-r);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.bylineRule {
+  width: 2.5rem;
+  height: 1px;
+  background: var(--gold);
+}
+
+.foot {
+  position: absolute;
+  z-index: 3;
+  left: var(--gutter);
+  right: var(--edge-r);
+  bottom: 3.2svh;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.tagline {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.5rem, 0.9rem + 1.6vw, 2.6rem);
+  line-height: 1;
+  color: var(--ivory);
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+}
+
+/* The answer that takes the stage once GOD is displaced (motion only). */
+.answer {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: min(8.6vw, 15svh);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.answer em {
+  color: var(--gold-soft);
+}
+
+@media (max-width: 991.98px) {
+  .title,
+  .object {
+    inset: calc(var(--header-h) + 2svh) var(--gutter) 31svh var(--gutter);
+  }
+
+  .l1,
+  .l3 {
+    font-size: 17.5vw;
+  }
+
+  .god {
+    font-size: 37vw;
+  }
+
+  .cssBook > div {
+    --book-h: min(56vw, 34svh);
+  }
+
+  .byline {
+    top: auto;
+    bottom: calc(31svh + 0.3rem);
+    left: var(--gutter);
+    right: auto;
+    max-width: 44%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+    font-size: 0.58rem;
+  }
+
+  .bylineRule {
+    width: 1.5rem;
+  }
+
+  .foot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+
+  .answer {
+    font-size: 13vw;
+  }
+}
+
+/* Tablets: the first line stays on one line and the book stands lower. */
+@media (min-width: 576px) and (max-width: 991.98px) {
+  .l1,
+  .l3 {
+    font-size: 12.5vw;
+  }
+
+  .god {
+    font-size: 31vw;
+  }
+
+  .cssBook > div {
+    --book-h: min(40vw, 30svh);
+  }
+}
+
+@media (max-width: 575.98px) {
+  .ctas > :last-child {
+    display: none;
+  }
+
+  .ctas > * {
+    min-height: 48px;
+    padding-inline: 1.1rem;
+  }
+}
+
+/* Furniture that clears the stage as the displacement begins. */
+.fade {
+  will-change: opacity, transform;
+}

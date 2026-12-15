@@ -1,0 +1,199 @@
+.section {
+  position: relative;
+  background: var(--ink);
+}
+
+/* ---------- Static layout: the night, in flow ---------- */
+.stage {
+  position: relative;
+}
+
+.day {
+  display: none;
+}
+
+.night {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 2.2rem;
+  padding: var(--section-pad) var(--gutter);
+  text-align: center;
+  background:
+    radial-gradient(45% 40% at 50% 52%, rgb(184 149 90 / 0.16), transparent 70%),
+    radial-gradient(70% 60% at 50% 50%, rgb(58 42 92 / 0.3), transparent 75%),
+    var(--night);
+}
+
+.glow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 52%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(216 191 140 / 0.4) 30%, rgb(216 191 140 / 0.4) 70%, transparent);
+  pointer-events: none;
+}
+
+.kicker {
+  position: relative;
+}
+
+.title {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: clamp(1rem, 2.4svh, 1.8rem);
+  font-family: var(--font-serif);
+  font-size: min(5.4vw, 9svh);
+  line-height: 0.95;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+}
+
+.line {
+  display: block;
+  overflow: clip;
+  overflow-clip-margin: 0.1em;
+}
+
+.line > span {
+  display: inline-block;
+}
+
+.accent {
+  font-style: italic;
+  text-transform: none;
+  color: var(--gold-soft);
+}
+
+.coverWrap {
+  display: block;
+}
+
+.cover {
+  display: block;
+  height: min(40svh, 24rem);
+  width: auto;
+  box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.9), 0 0 0 1px rgb(216 191 140 / 0.18);
+  will-change: transform;
+}
+
+.paths {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
+
+/* ---------- Motion layout: the door ---------- */
+:global(html[data-motion="on"]) .travel {
+  height: 300svh;
+}
+
+:global(html[data-motion="on"]) .stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+}
+
+:global(html[data-motion="on"]) .day {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background: var(--ivory);
+  color: var(--paper-ink);
+}
+
+.dayLine {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--edge-r);
+  top: calc(var(--header-h) + 5svh);
+  font-family: var(--font-serif);
+  font-size: min(7vw, 12svh);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.dayHint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 7svh;
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-align: center;
+  color: rgb(23 21 15 / 0.55);
+}
+
+:global(html[data-motion="on"]) .night {
+  position: absolute;
+  inset: 0;
+  padding: calc(var(--header-h) + 1rem) var(--gutter) 2rem;
+  will-change: clip-path;
+}
+
+:global(html[data-motion="on"]) .paths {
+  visibility: hidden;
+}
+
+/* ---------- Newsletter ---------- */
+.newsletter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(2rem, 5vw, 6rem);
+  align-items: end;
+  padding: clamp(5rem, 9vw, 9rem) var(--edge-r) clamp(5rem, 9vw, 9rem) var(--gutter);
+  border-top: 1px solid var(--hair);
+  background: var(--ink);
+}
+
+.newsHead {
+  display: grid;
+  gap: 1rem;
+}
+
+.newsTitle {
+  font-size: var(--fs-h3);
+  font-style: italic;
+}
+
+.newsLede {
+  max-width: 28rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 767.98px) {
+  .title {
+    font-size: 9vw;
+  }
+
+  .night {
+    gap: 1.4rem;
+  }
+
+  .cover {
+    height: min(30svh, 16rem);
+  }
+
+  .paths {
+    gap: 0.8rem 1.2rem;
+  }
+
+  .dayLine {
+    font-size: 12vw;
+  }
+
+  .newsletter {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

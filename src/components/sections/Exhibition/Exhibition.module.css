@@ -1,0 +1,292 @@
+.section {
+  --ink-muted: rgb(23 21 15 / 0.62);
+  --line: rgb(23 21 15 / 0.14);
+  position: relative;
+  color: var(--paper-ink);
+  /* The wall: ivory with the faint grid of a hanging system. */
+  background:
+    repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), rgb(23 21 15 / 0.045) calc(25% - 1px) 25%),
+    linear-gradient(180deg, var(--ivory) 0%, var(--ivory-2) 100%);
+}
+
+.section ::selection {
+  background: var(--paper-ink);
+  color: var(--ivory);
+}
+
+/* ---------- Intro ---------- */
+.intro {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 1.5rem;
+  row-gap: 2.4rem;
+  padding: var(--section-pad) var(--edge-r) clamp(4rem, 8vw, 8rem) var(--gutter);
+}
+
+.intro > :first-child {
+  grid-column: 1 / -1;
+}
+
+.title {
+  grid-column: 1 / 11;
+  font-family: var(--font-serif);
+  font-size: var(--fs-h2);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+}
+
+.title [class*="accent"] {
+  color: var(--bronze);
+}
+
+.introQuote {
+  grid-column: 5 / 11;
+  display: grid;
+  gap: 1rem;
+  color: var(--ink-muted);
+}
+
+.introQuote blockquote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: var(--fs-lede);
+  line-height: 1.3;
+  color: var(--paper-ink);
+}
+
+.note {
+  grid-column: 5 / 10;
+  font-size: var(--fs-small);
+  color: var(--ink-muted);
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+}
+
+/* ---------- Static plates ---------- */
+.stage {
+  padding: 0 var(--edge-r) var(--section-pad) var(--gutter);
+}
+
+.index {
+  display: none;
+}
+
+.plates {
+  display: grid;
+  gap: clamp(5rem, 10vw, 9rem);
+}
+
+.plate {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 6rem);
+  align-items: center;
+  background: inherit;
+}
+
+.art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+}
+
+.numeral {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(10rem, 4rem + 20vw, 26rem);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(135 102 64 / 0.3);
+  pointer-events: none;
+}
+
+.diagram {
+  position: relative;
+  width: 78%;
+  height: auto;
+  color: var(--paper-ink);
+}
+
+.artCaption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.text {
+  display: grid;
+  gap: 1.6rem;
+  align-content: center;
+  max-width: 34rem;
+}
+
+.plateLabel,
+.readingLabel {
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--bronze);
+}
+
+.plateTitle {
+  font-size: clamp(2.4rem, 1.4rem + 3vw, 4.6rem);
+  line-height: 0.92;
+}
+
+.verse {
+  display: grid;
+  gap: 0.6rem;
+  color: var(--ink-muted);
+}
+
+.verse blockquote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.3rem;
+  line-height: 1.3;
+  color: var(--paper-ink);
+}
+
+.reading {
+  display: grid;
+  gap: 0.7rem;
+  padding-left: 1.2rem;
+  border-left: 1px solid var(--bronze);
+  color: var(--ink-muted);
+}
+
+.reading blockquote {
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 1.1rem + 0.9vw, 2rem);
+  line-height: 1.15;
+  color: var(--paper-ink);
+}
+
+/* Museum placard — keeps science and interpretation apart. */
+.placard {
+  display: grid;
+  gap: 0.6rem;
+  padding: 1rem 1.1rem;
+  background: rgb(255 255 255 / 0.4);
+  border: 1px solid var(--line);
+  font-size: var(--fs-small);
+  line-height: 1.55;
+}
+
+.placardHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--bronze);
+}
+
+/* ---------- Motion layout (desktop): the wall holds, plates change ---------- */
+@media (min-width: 992px) {
+  :global(html[data-motion="on"]) .hall {
+    height: 720svh;
+  }
+
+  :global(html[data-motion="on"]) .stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    display: grid;
+    grid-template-columns: minmax(12rem, 0.26fr) minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, 5rem);
+    padding: calc(var(--header-h) + 2rem) var(--edge-r) 3rem var(--gutter);
+    overflow: clip;
+  }
+
+  :global(html[data-motion="on"]) .index {
+    display: grid;
+    align-content: center;
+    gap: 1.4rem;
+    color: var(--ink-muted);
+  }
+
+  :global(html[data-motion="on"]) .index ol {
+    display: grid;
+    border-top: 1px solid var(--line);
+  }
+
+  :global(html[data-motion="on"]) .plates {
+    position: relative;
+    display: block;
+  }
+
+  :global(html[data-motion="on"]) .plate {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, var(--ivory) 0%, var(--ivory-2) 100%);
+  }
+
+  :global(html[data-motion="on"]) .art {
+    max-height: calc(100svh - var(--header-h) - 6rem);
+    justify-self: center;
+    width: 100%;
+  }
+}
+
+.indexLink {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  width: 100%;
+  padding: 0.62rem 0;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  text-align: left;
+  transition: color 0.4s ease, padding-left 0.6s var(--ease-out);
+}
+
+.indexNum {
+  min-width: 2.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  color: var(--bronze);
+}
+
+.indexLink[data-active] {
+  color: var(--paper-ink);
+  padding-left: 0.6rem;
+  font-style: italic;
+}
+
+.indexLink:not([data-active]) {
+  color: var(--ink-muted);
+}
+
+@media (max-width: 991.98px) {
+  .title,
+  .introQuote,
+  .note {
+    grid-column: 1 / -1;
+  }
+
+  .plate {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .art {
+    width: min(100%, 26rem);
+    justify-self: center;
+  }
+}

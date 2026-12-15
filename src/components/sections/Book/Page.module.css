@@ -1,0 +1,214 @@
+/* A page of the book: ivory stock, a gutter shadow, running head and folio. */
+.page {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  width: 100%;
+  height: 100%;
+  padding: 7% 9% 6%;
+  color: var(--paper-ink);
+  background: linear-gradient(90deg, #ece3d1, #f3ecdf 12%, #f1e9da 88%, #e6dcc7);
+  font-size: clamp(0.72rem, 0.55rem + 0.5vh, 0.95rem);
+  overflow: hidden;
+}
+
+.right {
+  box-shadow: inset 18px 0 24px -16px rgb(60 44 20 / 0.45);
+}
+
+.left {
+  box-shadow: inset -18px 0 24px -16px rgb(60 44 20 / 0.45);
+}
+
+.runhead {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgb(23 21 15 / 0.5);
+}
+
+.body {
+  display: grid;
+  align-content: center;
+  min-height: 0;
+}
+
+.folio {
+  font-family: var(--font-serif);
+  font-style: italic;
+  text-align: center;
+  color: rgb(23 21 15 / 0.55);
+}
+
+.src {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bronze);
+}
+
+.section {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--bronze);
+}
+
+/* ---------- Title page ---------- */
+.title {
+  display: grid;
+  justify-items: center;
+  gap: 0.9em;
+  text-align: center;
+}
+
+.titleMain {
+  font-family: var(--font-serif);
+  font-size: 2.3em;
+  line-height: 1;
+}
+
+.titleSub {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.5em;
+  color: var(--bronze);
+}
+
+.titleRule {
+  width: 2.4em;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.4;
+}
+
+.titleBy {
+  font-size: 1em;
+}
+
+.titleScope {
+  font-family: var(--font-serif);
+  font-size: 1.2em;
+  line-height: 1.3;
+}
+
+/* ---------- Folios ---------- */
+.folioPage {
+  display: grid;
+  gap: 1.8em;
+}
+
+.extract {
+  display: grid;
+  gap: 1.2em;
+}
+
+.extract blockquote {
+  font-family: var(--font-serif);
+  font-size: 1.85em;
+  line-height: 1.12;
+}
+
+.k_question .extract blockquote {
+  font-style: italic;
+  font-size: 2.3em;
+  line-height: 1.02;
+}
+
+.poem {
+  display: grid;
+  gap: 0.55em;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.28em;
+  line-height: 1.22;
+}
+
+.poem figcaption {
+  margin-top: 0.8em;
+  font-style: normal;
+}
+
+/* ---------- Genesis ---------- */
+.genesis {
+  display: grid;
+  gap: 1.4em;
+}
+
+.chapters {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  border-top: 1px solid rgb(23 21 15 / 0.25);
+  border-bottom: 1px solid rgb(23 21 15 / 0.25);
+}
+
+.chapters button {
+  min-height: 36px;
+  font-family: var(--font-serif);
+  font-size: 1.15em;
+  color: rgb(23 21 15 / 0.55);
+  transition: color 0.3s ease, background 0.3s ease;
+}
+
+.chapters button:hover {
+  color: var(--paper-ink);
+}
+
+.chapters button[aria-pressed="true"] {
+  color: var(--ivory);
+  background: var(--paper-ink);
+}
+
+.verseBox {
+  min-height: 9em;
+}
+
+.verseBox figure {
+  display: grid;
+  gap: 0.9em;
+}
+
+.verseBox blockquote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.45em;
+  line-height: 1.2;
+}
+
+/* ---------- End page ---------- */
+.end {
+  display: grid;
+  gap: 1.2em;
+}
+
+.endLead {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--bronze);
+}
+
+.endVerse {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.7em;
+  line-height: 1.1;
+}
+
+.endMark {
+  width: 2rem;
+  height: 3rem;
+  border: 1px solid var(--paper-ink);
+  opacity: 0.5;
+}
+
+.k_text,
+.k_poem {
+  position: relative;
+}

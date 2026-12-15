@@ -1,0 +1,251 @@
+.section {
+  position: relative;
+  background:
+    radial-gradient(60% 45% at 50% 62%, rgb(22 33 61 / 0.75), transparent 75%),
+    linear-gradient(180deg, var(--night) 0%, var(--ink) 100%);
+}
+
+/* ---------- Static layout ---------- */
+.stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+  padding: var(--section-pad) var(--edge-r) var(--section-pad) var(--gutter);
+}
+
+.head {
+  display: grid;
+  gap: 1.3rem;
+  max-width: 44rem;
+}
+
+.title {
+  font-size: var(--fs-h2);
+  line-height: 0.92;
+}
+
+.title em {
+  display: block;
+  color: var(--gold-soft);
+}
+
+.lede {
+  max-width: 34rem;
+  color: var(--text-muted);
+}
+
+.counter {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-family: var(--font-serif);
+  font-size: clamp(3.5rem, 2rem + 6vw, 9rem);
+  line-height: 0.8;
+  color: var(--ivory);
+}
+
+.counterOf {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  color: var(--text-faint);
+}
+
+.space {
+  margin-inline: calc(var(--gutter) * -1) calc(var(--edge-r) * -1);
+}
+
+.row {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.6rem;
+  padding: 2rem var(--gutter) 2.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  perspective: 1400px;
+}
+
+.row::-webkit-scrollbar {
+  display: none;
+}
+
+.vol {
+  flex: none;
+  scroll-snap-align: center;
+  --vol-h: min(56vw, 21rem);
+  --book-h: var(--vol-h);
+}
+
+.lead {
+  --vol-h: min(64vw, 24rem);
+}
+
+.volButton {
+  display: block;
+  border-radius: 2px;
+  transition: transform 0.6s var(--ease-out);
+}
+
+.volButton[aria-pressed="true"] {
+  transform: translateY(-10px);
+}
+
+.vol .bookObj {
+  --book-h: var(--vol-h);
+  --ry: -14deg;
+}
+
+.volButton :global(*) {
+  pointer-events: none;
+}
+
+.record {
+  min-height: 15rem;
+}
+
+.recordInner {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.recordVol {
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.recordVol span {
+  margin-left: 0.4rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.4rem;
+  letter-spacing: 0;
+  color: var(--gold);
+}
+
+.recordTitle {
+  font-size: clamp(1.9rem, 1.3rem + 1.8vw, 3rem);
+  line-height: 1;
+}
+
+.recordTitle em {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.6em;
+  color: var(--gold-soft);
+}
+
+.facts {
+  display: grid;
+  border-top: 1px solid var(--hair);
+}
+
+.facts > div {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--hair);
+  font-size: var(--fs-small);
+}
+
+.facts dt {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  padding-top: 0.15rem;
+}
+
+.recordCtas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  align-items: center;
+}
+
+/* ---------- Motion layout (desktop): the camera travels the row ---------- */
+@media (min-width: 992px) {
+  :global(html[data-motion="on"]) .travel {
+    height: 480svh;
+  }
+
+  :global(html[data-motion="on"]) .stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    display: block;
+    padding: 0;
+    overflow: clip;
+  }
+
+  :global(html[data-motion="on"]) .head {
+    position: absolute;
+    z-index: 2;
+    top: calc(var(--header-h) + 2rem);
+    left: var(--gutter);
+    max-width: 30rem;
+    gap: 1rem;
+  }
+
+  :global(html[data-motion="on"]) .title {
+    font-size: clamp(2.4rem, 1rem + 3vw, 4.2rem);
+  }
+
+  :global(html[data-motion="on"]) .lede {
+    font-size: var(--fs-small);
+  }
+
+  :global(html[data-motion="on"]) .counter {
+    position: absolute;
+    top: calc(var(--header-h) + 1.5rem);
+    right: var(--edge-r);
+  }
+
+  :global(html[data-motion="on"]) .space {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    perspective: 1500px;
+    perspective-origin: 50% 45%;
+  }
+
+  :global(html[data-motion="on"]) .row {
+    position: absolute;
+    inset: 0;
+    display: block;
+    padding: 0;
+    overflow: visible;
+    transform-style: preserve-3d;
+  }
+
+  :global(html[data-motion="on"]) .vol {
+    position: absolute;
+    left: 58%;
+    top: 56%;
+    --vol-h: min(42svh, 22rem);
+    will-change: transform, opacity;
+  }
+
+  :global(html[data-motion="on"]) .lead {
+    --vol-h: min(52svh, 27rem);
+  }
+
+  :global(html[data-motion="on"]) .volButton[aria-pressed="true"] {
+    transform: none;
+  }
+
+  :global(html[data-motion="on"]) .record {
+    position: absolute;
+    z-index: 2;
+    left: var(--gutter);
+    bottom: 4.5rem;
+    width: min(28rem, 30vw);
+    min-height: 0;
+  }
+}

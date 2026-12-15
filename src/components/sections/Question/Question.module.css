@@ -1,0 +1,276 @@
+.section {
+  position: relative;
+  overflow-x: clip;
+  background:
+    radial-gradient(80% 60% at 50% 50%, rgb(12 20 38 / 0.9), transparent 70%),
+    var(--ink);
+}
+
+/* ---------- Static layout (no JS / reduced motion): a readable sequence ---------- */
+.stage {
+  display: grid;
+  gap: clamp(3rem, 6vw, 6rem);
+  padding: var(--section-pad) var(--edge-r) var(--section-pad) var(--gutter);
+}
+
+.head {
+  display: grid;
+  gap: 1.4rem;
+}
+
+.title {
+  font-size: var(--fs-h2);
+  font-style: italic;
+}
+
+.tunnel {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.qText {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 1.2rem + 3.6vw, 5.4rem);
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+  max-width: 15ch;
+}
+
+.caps .qText {
+  text-transform: uppercase;
+  font-size: clamp(1.8rem, 1rem + 3.2vw, 4.8rem);
+  max-width: 14ch;
+}
+
+.italic .qText {
+  font-style: italic;
+  color: var(--gold-soft);
+}
+
+.qSrc,
+.cite {
+  margin-top: 1rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.counter {
+  display: none;
+}
+
+.answer {
+  display: grid;
+  gap: 1.6rem;
+  max-width: 62rem;
+  color: var(--text-muted);
+}
+
+.heart {
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 1.1rem + 2.6vw, 4.2rem);
+  line-height: 1.08;
+  color: var(--ivory);
+}
+
+.hw {
+  display: inline;
+}
+
+.mistFrame {
+  position: relative;
+  display: grid;
+  gap: 3rem;
+}
+
+.vapour {
+  position: absolute;
+  inset: 20% -10% -20%;
+  pointer-events: none;
+  background:
+    radial-gradient(40% 30% at 25% 70%, rgb(207 194 169 / 0.18), transparent 70%),
+    radial-gradient(45% 35% at 70% 60%, rgb(207 194 169 / 0.14), transparent 70%),
+    radial-gradient(60% 40% at 50% 90%, rgb(207 194 169 / 0.2), transparent 70%);
+  filter: blur(18px);
+}
+
+.mistWord {
+  position: relative;
+  display: flex;
+  overflow: clip;
+  font-family: var(--font-serif);
+  font-size: clamp(5rem, 1rem + 17vw, 19rem);
+  line-height: 0.85;
+  letter-spacing: -0.03em;
+}
+
+.mistWord span {
+  display: inline-block;
+}
+
+.mistWord b {
+  font-weight: 400;
+  color: var(--gold-soft);
+}
+
+.ery {
+  color: var(--ivory);
+}
+
+.mistGrid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 4vw, 5rem);
+  max-width: 64rem;
+}
+
+.mistText {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+  color: var(--text-muted);
+}
+
+.verse {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.3rem, 1rem + 1vw, 1.9rem);
+  line-height: 1.2;
+  color: var(--ivory);
+}
+
+.note {
+  font-size: var(--fs-body);
+  line-height: 1.6;
+}
+
+/* ---------- Motion layout: a sticky stage with depth ---------- */
+:global(html[data-motion="on"]) .section {
+  height: 820svh;
+}
+
+:global(html[data-motion="on"]) .stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: block;
+  padding: 0;
+  overflow: clip;
+  perspective: 900px;
+  perspective-origin: 50% 50%;
+}
+
+:global(html[data-motion="on"]) .head {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--header-h) + 2rem);
+  left: var(--gutter);
+  gap: 0.8rem;
+}
+
+:global(html[data-motion="on"]) .title {
+  font-size: clamp(1.1rem, 0.9rem + 0.8vw, 1.6rem);
+  color: var(--text-muted);
+}
+
+:global(html[data-motion="on"]) .tunnel {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform-style: preserve-3d;
+}
+
+:global(html[data-motion="on"]) .q {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(80vw, 62rem);
+  text-align: center;
+  visibility: hidden;
+  will-change: transform, opacity;
+}
+
+:global(html[data-motion="on"]) .qText {
+  max-width: none;
+  font-size: clamp(2.4rem, 1rem + 5.2vw, 7.4rem);
+  text-wrap: balance;
+}
+
+:global(html[data-motion="on"]) .caps .qText {
+  font-size: clamp(2rem, 0.8rem + 4.4vw, 6.2rem);
+}
+
+:global(html[data-motion="on"]) .counter {
+  position: absolute;
+  left: 50%;
+  bottom: 2rem;
+  display: block;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  white-space: nowrap;
+}
+
+.opener {
+  display: none;
+}
+
+:global(html[data-motion="on"]) .opener {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  padding-inline: var(--gutter);
+  font-family: var(--font-serif);
+  font-size: clamp(3.4rem, 1rem + 9vw, 12rem);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--ivory);
+}
+
+.opener em {
+  color: var(--gold-soft);
+}
+
+.counterNow {
+  color: var(--gold);
+}
+
+:global(html[data-motion="on"]) .answer {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--edge-r);
+  top: 50%;
+  translate: 0 -50%;
+  margin-inline: auto;
+  visibility: hidden;
+}
+
+:global(html[data-motion="on"]) .mistFrame {
+  position: absolute;
+  inset: calc(var(--header-h) + 4rem) var(--edge-r) 3.5rem var(--gutter);
+  align-content: end;
+  visibility: hidden;
+}
+
+@media (max-width: 767.98px) {
+  .mistGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  :global(html[data-motion="on"]) .q {
+    width: 88vw;
+  }
+
+  :global(html[data-motion="on"]) .section {
+    height: 760svh;
+  }
+}

@@ -1,0 +1,77 @@
+.opening {
+  position: fixed;
+  inset: 0;
+  z-index: 260;
+  cursor: pointer;
+}
+
+:global(html[data-intro="seen"]) .opening {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .opening {
+    display: none;
+  }
+}
+
+.half {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50.2%;
+  background: var(--ink);
+}
+
+.upper {
+  top: 0;
+}
+
+.lower {
+  bottom: 0;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.word {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(4.5rem, 2rem + 16vw, 18rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--ivory);
+}
+
+.god {
+  font-style: italic;
+  color: var(--gold-soft);
+}
+
+.point {
+  grid-area: 1 / 1;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--gold-soft);
+  box-shadow: 0 0 24px 6px rgb(216 191 140 / 0.45);
+  visibility: hidden;
+}
+
+.skip {
+  position: absolute;
+  bottom: 1.6rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
