@@ -1,160 +1,304 @@
 .section {
   position: relative;
+  /* Night, warmed by the cover's royal purple behind the words. */
   background:
-    radial-gradient(70% 60% at 30% 60%, rgb(22 33 61 / 0.55), transparent 70%),
+    radial-gradient(55% 60% at 70% 55%, rgb(59 29 90 / 0.42), transparent 72%),
+    radial-gradient(40% 50% at 12% 20%, rgb(22 33 61 / 0.5), transparent 70%),
     var(--night);
 }
 
-.marquee {
-  background: transparent;
-}
-
-.frame {
+/* ---------- Static layout (no motion): a swipeable row ---------- */
+.stage {
   position: relative;
   display: grid;
-  grid-template-rows: auto 1fr auto;
-  min-height: 100svh;
-  gap: 2rem;
-  padding: calc(var(--header-h) + 2rem) var(--edge-r) 3rem var(--gutter);
-  outline-offset: -8px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 3.5rem);
+  padding: var(--section-pad) var(--edge-r) var(--section-pad) var(--gutter);
 }
 
-.top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 2rem;
+.head {
+  display: grid;
+  gap: 1.1rem;
+  align-content: center;
+  max-width: 26rem;
 }
 
-.index {
-  display: flex;
-  align-items: baseline;
-  gap: 0.6rem;
+.title {
   font-family: var(--font-serif);
+  font-weight: var(--fw-light);
+  font-size: clamp(2.8rem, 1.8rem + 3.4vw, 5.6rem);
+  line-height: var(--lh-display);
+}
+
+.title [class*="accent"] {
   font-style: italic;
-  font-size: clamp(3rem, 2rem + 4vw, 7rem);
-  line-height: 0.8;
   color: var(--gold-soft);
 }
 
-.indexOf {
-  font-family: var(--font-mono);
-  font-style: normal;
-  font-size: 0.72rem;
-  letter-spacing: 0.16em;
-  color: var(--text-faint);
+.lede {
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+  max-width: 22rem;
 }
 
-.stage {
-  display: grid;
-  align-items: center;
-  cursor: grab;
-  touch-action: pan-y;
+.viewport {
+  margin-inline: calc(var(--gutter) * -1) calc(var(--edge-r) * -1);
+  padding-inline: var(--gutter) var(--edge-r);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
 }
 
-.stage:active {
-  cursor: grabbing;
+.viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.track {
+  --slide-w: min(84vw, 46rem);
+  --slide-gap: clamp(2rem, 6vw, 6rem);
+  display: flex;
+  gap: var(--slide-gap);
+  width: max-content;
+}
+
+.slide {
+  --focus: 1;
+  flex: none;
+  width: var(--slide-w);
+  scroll-snap-align: start;
+  opacity: calc(0.16 + var(--focus) * 0.84);
+  transform: translateY(calc((1 - var(--focus)) * 1.25rem));
+  transform-origin: left center;
 }
 
 .figure {
   display: grid;
-  gap: 2rem;
+  gap: clamp(1.2rem, 2.6vw, 2rem);
+  padding-top: 0.5rem;
+}
+
+/* The opening quotation mark, set in the serif and gilded: type, not an icon. */
+.mark {
+  display: block;
+  height: 0.42em;
+  font-family: var(--font-serif);
+  font-size: clamp(5rem, 3.5rem + 4vw, 8.5rem);
+  line-height: 0.85;
+  color: var(--gold);
+  opacity: 0.85;
 }
 
 .quote {
-  max-width: 18ch;
   font-family: var(--font-serif);
-  line-height: 0.96;
-  letter-spacing: -0.02em;
+  font-weight: var(--fw-light);
+  line-height: 1.08;
+  letter-spacing: -0.005em;
   text-wrap: balance;
-}
-
-.xl {
-  font-size: clamp(3.2rem, 1rem + 8vw, 10.5rem);
-  max-width: 14ch;
+  color: var(--ivory);
 }
 
 .lg {
-  font-size: clamp(2.6rem, 1rem + 5.6vw, 7.6rem);
+  font-size: clamp(2.3rem, 1.2rem + 4.2vw, 5.4rem);
 }
 
 .md {
-  font-size: clamp(2.1rem, 1rem + 4vw, 5.6rem);
-  max-width: 22ch;
+  font-size: clamp(2rem, 1.15rem + 3.2vw, 4.3rem);
 }
 
-.mask {
-  display: inline-block;
-  overflow: clip;
-  overflow-clip-margin: 0.1em;
-  vertical-align: top;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
-}
-
-.word {
-  display: inline-block;
+.sm {
+  font-size: clamp(1.75rem, 1.1rem + 2.4vw, 3.5rem);
 }
 
 .cite {
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  display: grid;
+  gap: 0.35rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--hair-gold);
+  max-width: 26rem;
   color: var(--text-faint);
 }
 
+.citeName {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--gold-soft);
+}
+
+/* ---------- Controls ---------- */
 .controls {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: clamp(1rem, 2vw, 1.5rem);
 }
 
 .arrow {
   display: grid;
   place-items: center;
-  width: 52px;
-  height: 52px;
+  flex: none;
+  width: 48px;
+  height: 48px;
   border: 1px solid var(--hair);
   border-radius: 50%;
-  transition: border-color 0.3s ease, background 0.3s ease, color 0.3s ease;
+  color: var(--ivory);
+  transition: border-color 0.35s ease, background-color 0.35s ease, color 0.35s ease, opacity 0.35s ease;
 }
 
-.arrow:hover {
+.arrow svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.25;
+}
+
+.arrow:hover:not(:disabled) {
   border-color: var(--gold);
-  background: var(--gold);
+  background-color: var(--gold);
   color: var(--ink);
 }
 
-.dots {
-  display: flex;
+.arrow:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.progress {
+  position: relative;
   flex: 1;
-  gap: 0.4rem;
+  height: 44px;
 }
 
-.dots li {
-  flex: 1;
-}
-
-.dots button {
-  display: block;
-  width: 100%;
-  padding: 1.2rem 0;
-}
-
-.dotBar {
-  display: block;
+.bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
   height: 1px;
   background: var(--hair);
-  transition: background 0.4s ease, transform 0.6s var(--ease-out);
+}
+
+.barFill {
+  position: absolute;
+  inset: 0;
+  background: var(--gold);
+  transform: scaleX(0);
   transform-origin: left;
 }
 
-.dots button[aria-current] .dotBar {
-  height: 2px;
-  background: var(--gold);
+/* One mark per quotation along the bar. */
+.marks {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: space-between;
 }
 
-.dots button:hover .dotBar {
-  background: var(--text-muted);
+.marks li {
+  display: grid;
+  place-items: center;
+}
+
+.marks button {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  margin-inline: -22px;
+}
+
+.marks button::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--text-faint);
+  border-radius: 50%;
+  background: var(--night);
+  transform: translate(-50%, -50%);
+  transition: background-color 0.4s ease, border-color 0.4s ease, transform 0.5s var(--ease-out);
+}
+
+.marks button:hover::after {
+  border-color: var(--gold-soft);
+}
+
+.marks button[aria-current]::after {
+  border-color: var(--gold);
+  background: var(--gold);
+  transform: translate(-50%, -50%) scale(1.4);
+}
+
+/* Without motion the bar shows the static row; marks carry position. */
+:global(html:not([data-motion="on"])) .barFill {
+  display: none;
+}
+
+/* ---------- Motion layout: the chapter holds, scroll carries the row ---------- */
+:global(html[data-motion="on"]) .travel {
+  height: 460svh;
+}
+
+:global(html[data-motion="on"]) .stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: clamp(1.2rem, 3svh, 2.5rem);
+  padding: calc(var(--header-h) + 1rem) var(--edge-r) clamp(1.25rem, 4svh, 2.5rem) var(--gutter);
+  overflow: clip;
+}
+
+:global(html[data-motion="on"]) .viewport {
+  display: flex;
+  align-items: center;
+  overflow: visible;
+  scroll-snap-type: none;
+}
+
+:global(html[data-motion="on"]) .track {
+  will-change: transform;
+}
+
+@media (min-width: 992px) {
+  .track {
+    --slide-w: min(58vw, 56rem);
+  }
+
+  :global(html[data-motion="on"]) .stage {
+    grid-template-columns: minmax(15rem, 0.32fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    column-gap: clamp(2rem, 5vw, 6rem);
+  }
+
+  :global(html[data-motion="on"]) .head {
+    grid-row: 1;
+    align-self: center;
+  }
+
+  /* Passed quotations fade out before they reach the heading. */
+  :global(html[data-motion="on"]) .viewport {
+    grid-row: 1;
+    margin-left: -2.5rem;
+    padding-left: 2.5rem;
+    overflow: clip;
+    mask-image: linear-gradient(90deg, transparent 0, #000 2.5rem, #000 calc(100% - 3rem), transparent 100%);
+  }
+
+  :global(html[data-motion="on"]) .controls {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 991.98px) {
+  :global(html[data-motion="on"]) .head {
+    gap: 0.6rem;
+  }
+
+  :global(html[data-motion="on"]) .lede {
+    display: none;
+  }
 }

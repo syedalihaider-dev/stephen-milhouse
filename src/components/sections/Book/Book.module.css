@@ -68,19 +68,6 @@
   padding-left: 0.5rem;
 }
 
-.tocItem[data-active] .tocNum {
-  color: var(--gold);
-}
-
-.tocNum {
-  min-width: 1.8rem;
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.1em;
-  color: var(--text-faint);
-  padding-top: 0.2rem;
-}
-
 .tocNote {
   font-size: 0.72rem;
   color: var(--text-faint);

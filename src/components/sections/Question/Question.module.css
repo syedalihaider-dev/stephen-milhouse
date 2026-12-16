@@ -50,7 +50,7 @@
 .qSrc,
 .cite {
   margin-top: 1rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: var(--fs-micro);
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -209,7 +209,7 @@
   bottom: 2rem;
   display: block;
   transform: translateX(-50%);
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: var(--fs-micro);
   letter-spacing: 0.16em;
   text-transform: uppercase;

@@ -2,16 +2,20 @@
   --h: var(--book-h, 360px);
   --w: calc(var(--h) * 0.706);
   --d: calc(var(--h) * 0.087);
+  /* Cloth: the cover's royal purple, deepening towards midnight volume by volume. */
+  --cloth: hsl(calc(276 - var(--tone, 1) * 4.5) calc(44% - var(--tone, 1) * 1.6%) calc(34% - var(--tone, 1) * 1.3%));
+  --cloth-dark: hsl(calc(276 - var(--tone, 1) * 4.5) calc(40% - var(--tone, 1) * 1.6%) calc(18% - var(--tone, 1) * 0.6%));
   position: relative;
   width: var(--w);
   height: var(--h);
+  perspective: calc(var(--h) * 5);
 }
 
 .book {
   position: absolute;
   inset: 0;
   transform-style: preserve-3d;
-  transform: rotateY(var(--ry, -18deg));
+  transform: rotateY(var(--ry, -22deg)) rotateX(3deg);
 }
 
 .face {
@@ -20,58 +24,68 @@
   -webkit-backface-visibility: hidden;
 }
 
-/* Cloth board, blind-stamped. */
+/* Cloth board, its numeral stamped in gilt. */
 .front {
   inset: 0;
   display: grid;
-  grid-template-rows: 1fr auto auto auto 1.4fr;
+  grid-template-rows: 1fr auto auto auto 1.15fr;
   justify-items: center;
   align-items: end;
-  gap: 0.6rem;
+  gap: calc(var(--h) * 0.022);
   padding: 12% 10%;
   transform: translateZ(calc(var(--d) / 2));
   border-radius: 1px 3px 3px 1px;
   background:
-    repeating-linear-gradient(0deg, rgb(255 255 255 / 0.018) 0 1px, transparent 1px 3px),
-    repeating-linear-gradient(90deg, rgb(0 0 0 / 0.12) 0 1px, transparent 1px 3px),
-    linear-gradient(160deg, #1d2236 0%, #121626 60%, #0c0f1b 100%);
-  box-shadow: inset 3px 0 6px rgb(0 0 0 / 0.45), inset 0 0 0 1px rgb(255 255 255 / 0.04);
+    repeating-linear-gradient(0deg, rgb(255 255 255 / 0.025) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgb(0 0 0 / 0.1) 0 1px, transparent 1px 3px),
+    radial-gradient(120% 80% at 30% 20%, rgb(255 255 255 / 0.1), transparent 60%),
+    linear-gradient(160deg, var(--cloth) 0%, var(--cloth-dark) 100%);
+  box-shadow: inset 4px 0 8px rgb(0 0 0 / 0.4), inset 0 0 0 1px rgb(255 255 255 / 0.05);
+}
+
+/* A single gilt fillet inset from the edge, as on a bound board. */
+.frame {
+  position: absolute;
+  inset: 6% 7%;
+  border: 1px solid rgb(216 191 140 / 0.35);
+  pointer-events: none;
 }
 
 .vol {
   grid-row: 2;
-  font-family: var(--font-mono);
-  font-size: calc(var(--h) * 0.028);
-  letter-spacing: 0.3em;
+  font-family: var(--font-display);
+  font-size: calc(var(--h) * 0.03);
+  letter-spacing: 0.32em;
   text-transform: uppercase;
-  color: rgb(239 232 218 / 0.35);
+  color: rgb(226 194 127 / 0.75);
 }
 
 .numeral {
   grid-row: 3;
-  font-family: var(--font-serif);
-  font-size: calc(var(--h) * 0.2);
+  font-family: var(--font-display);
+  font-size: calc(var(--h) * 0.17);
   line-height: 1;
-  color: #141828;
-  /* Blind stamp: pressed into the cloth, no ink. */
-  text-shadow: -1px -1px 1px rgb(0 0 0 / 0.6), 1px 1px 1px rgb(255 255 255 / 0.09);
+  background: linear-gradient(180deg, #f3e2b6 0%, #d2ab64 50%, #94703f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 0 rgb(0 0 0 / 0.45));
 }
 
 .rule {
   grid-row: 4;
-  width: 30%;
+  width: 26%;
   height: 1px;
-  background: rgb(184 149 90 / 0.35);
+  background: rgb(216 191 140 / 0.55);
 }
 
 .pending {
   grid-row: 5;
   align-self: start;
-  font-family: var(--font-mono);
-  font-size: calc(var(--h) * 0.024);
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: rgb(239 232 218 / 0.28);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: calc(var(--h) * 0.04);
+  color: rgb(239 232 218 / 0.6);
 }
 
 .spine {
@@ -82,10 +96,10 @@
   display: grid;
   place-items: center;
   transform: rotateY(-90deg) translateZ(calc(var(--w) / 2));
-  background: linear-gradient(90deg, #080a13, #151a2c 45%, #0a0d17);
-  font-family: var(--font-serif);
-  font-size: calc(var(--d) * 0.5);
-  color: rgb(184 149 90 / 0.5);
+  background: linear-gradient(90deg, var(--cloth-dark), var(--cloth) 45%, var(--cloth-dark));
+  font-family: var(--font-display);
+  font-size: calc(var(--d) * 0.45);
+  color: rgb(226 194 127 / 0.8);
 }
 
 .edge {
@@ -97,4 +111,16 @@
   background:
     repeating-linear-gradient(90deg, rgb(120 100 70 / 0.16) 0 1px, transparent 1px 3px),
     linear-gradient(90deg, #d4c8ae, #ebe2cd 40%, #ddd1b8);
+}
+
+.shadow {
+  position: absolute;
+  left: 6%;
+  right: -4%;
+  bottom: -7%;
+  height: 10%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.6), transparent);
+  filter: blur(6px);
+  pointer-events: none;
 }

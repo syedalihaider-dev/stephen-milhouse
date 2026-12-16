@@ -1,159 +1,148 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState, type CSSProperties } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { gsap, useGSAP } from "@/lib/animations/gsap";
-import { riseIn, scrubTimeline } from "@/lib/animations/scroll";
+import { riseIn } from "@/lib/animations/scroll";
 import { MQ } from "@/lib/constants/media";
-import { getLenis, scrollToHash } from "@/lib/store";
-import Kicker from "@/components/common/Kicker/Kicker";
+import { scrollToHash } from "@/lib/store";
 import BookObject from "@/components/common/BookObject/BookObject";
 import Button from "@/components/common/Button/Button";
 import OrderButton from "@/components/common/OrderDialog/OrderButton";
 import PendingVolume from "./PendingVolume";
-import { books, totalVolumes, type Book } from "@/data/books";
+import { books, volumeOne, type Book } from "@/data/books";
 import { collection } from "@/data/content";
-import { chapter } from "@/data/chapters";
 import styles from "./Collection.module.css";
 
-const ch = chapter("collection");
-const pad = (n: number) => String(n).padStart(2, "0");
+const EASE = [0.16, 1, 0.3, 1] as const;
+const pagesOf = (b: Book) => b.manuscriptPages[1] - b.manuscriptPages[0] + 1;
+/** Volume 1's real spine ratio (spine width ÷ height, from the cover file). */
+const SPINE_1 = volumeOne.assets!.spineWidth / volumeOne.assets!.height;
 
 /**
- * V — Ten volumes, one manuscript.
+ * Ten volumes, one manuscript: the series presented in the cover's own royal
+ * purple and gilt.
  *
- * Desktop: the volumes stand in one row in space and the camera travels
- * along it as you scroll; the volume in focus steps forward and its record
- * appears. Volume 1 is the real book; the others are unprinted boards
- * until their titles and covers are confirmed (data/books.ts).
- * Touch / reduced motion: a row to swipe; tap a volume to read its record.
+ *  - The showcase holds the selected volume: Volume 1 is the real book;
+ *    Volumes 2–10 are plain cloth boards with a gilt numeral until their
+ *    titles and covers are confirmed (data/books.ts). Nothing is invented.
+ *  - The shelf holds all ten spines. Volume 1 is its real spine; each spine's
+ *    thickness follows that volume's manuscript page count.
+ *  - Hover, focus or tap a spine to bring its record forward.
  */
 export default function Collection() {
   const root = useRef<HTMLElement>(null);
-  const travel = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
+  const book = books[active];
 
   useGSAP(
     () => {
       const q = gsap.utils.selector(root);
       riseIn(q(`.${styles.head}`)[0]);
       const mm = gsap.matchMedia();
-      mm.add(MQ.desktop, () => {
-        const vols = q(`.${styles.vol}`);
-        const focus = { f: 0 };
-        const place = () => {
-          const spacing = Math.min(window.innerWidth * 0.16, 260);
-          vols.forEach((v, i) => {
-            const d = i - focus.f;
-            const ad = Math.abs(d);
-            // Volumes already passed fall away quickly, so the heading and the
-            // record on the left stay clear.
-            gsap.set(v, {
-              xPercent: -50,
-              yPercent: -50,
-              x: d * spacing + Math.sign(d) * Math.min(ad, 1) * spacing * 0.6,
-              z: -Math.min(ad, 4) * 150 + (ad < 0.5 ? 60 * (1 - ad * 2) : 0),
-              rotateY: gsap.utils.clamp(-58, 58, -d * 38),
-              opacity: d < 0 ? Math.max(0, 1 - ad * 0.75) : 1 - Math.min(ad, 5) * 0.14,
-              zIndex: 100 - Math.round(ad * 10),
-            });
-          });
-        };
-        place();
-        let last = 0;
-        const tl = scrubTimeline(travel.current!, { scrub: 0.9 });
-        tl.to(focus, { f: books.length - 1, duration: 1, ease: "none", onUpdate: () => {
-          place();
-          const r = Math.round(focus.f);
-          if (r !== last) {
-            last = r;
-            setActive(r);
-          }
-        } });
-        return () => vols.forEach((v) => gsap.set(v, { clearProps: "all" }));
+      mm.add(MQ.motion, () => {
+        const shelf = q(`.${styles.shelf}`)[0];
+        gsap.fromTo(
+          q(`.${styles.spine}`),
+          { yPercent: 18, autoAlpha: 0 },
+          { yPercent: 0, autoAlpha: 1, duration: 1.1, ease: "rise", stagger: 0.06, scrollTrigger: { trigger: shelf, start: "top 85%", once: true } }
+        );
+        gsap.fromTo(
+          q(`.${styles.showcase}`),
+          { autoAlpha: 0, y: 40 },
+          { autoAlpha: 1, y: 0, duration: 1.4, ease: "rise", scrollTrigger: { trigger: q(`.${styles.showcase}`)[0], start: "top 85%", once: true } }
+        );
+        gsap.fromTo(
+          q(`.${styles.record}`),
+          { autoAlpha: 0, y: 24 },
+          { autoAlpha: 1, y: 0, duration: 1.1, ease: "rise", scrollTrigger: { trigger: shelf, start: "top 80%", once: true } }
+        );
       });
     },
     { scope: root }
   );
 
-  // Touch layout: the volume snapped to the centre becomes the active record.
-  useEffect(() => {
-    const mq = window.matchMedia(MQ.desktop);
-    if (mq.matches) return;
-    const row = root.current?.querySelector(`.${styles.row}`);
-    if (!row) return;
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setActive(Number((e.target as HTMLElement).dataset.i))),
-      { root: row, threshold: 0.7 }
-    );
-    row.querySelectorAll(`.${styles.vol}`).forEach((v) => io.observe(v));
-    return () => io.disconnect();
-  }, []);
-
-  const select = (i: number) => {
-    setActive(i);
-    const el = travel.current;
-    if (!el) return;
-    if (!window.matchMedia(MQ.desktop).matches) {
-      el.querySelector<HTMLElement>(`[data-i="${i}"]`)?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-      return;
-    }
-    const top = el.getBoundingClientRect().top + window.scrollY;
-    const y = top + ((el.offsetHeight - window.innerHeight) * i) / (books.length - 1);
-    const lenis = getLenis();
-    if (lenis) lenis.scrollTo(y, { duration: 1.2 });
-    else window.scrollTo({ top: y, behavior: "smooth" });
-  };
-
-  const book = books[active];
-
   return (
     <section id="collection" ref={root} className={styles.section} data-tone="dark" aria-labelledby="collection-title">
-      <div ref={travel} className={styles.travel}>
-        <div className={styles.stage}>
-          <header className={styles.head}>
-            <Kicker numeral={ch.numeral}>{collection.label}</Kicker>
-            <h2 id="collection-title" className={styles.title} data-rise="">
-              Ten volumes.
-              <em> One continuous manuscript.</em>
-            </h2>
-            <p className={styles.lede} data-rise="">
-              {collection.lede}
-            </p>
-          </header>
+      <header className={styles.head}>
+        <h2 id="collection-title" className={styles.title} data-rise="">
+          Ten volumes.
+          <em> One continuous manuscript.</em>
+        </h2>
+        <p className={styles.lede} data-rise="">
+          {collection.lede}
+        </p>
+      </header>
 
-          <p className={styles.counter} aria-hidden="true">
-            <span>{pad(active + 1)}</span>
-            <span className={styles.counterOf}>/ {pad(totalVolumes)}</span>
-          </p>
+      <div className={styles.layout}>
+        {/* The selected volume, in the light. */}
+        <div className={styles.showcase} aria-hidden="true">
+          <div className={styles.halo} />
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={book.slug}
+              className={styles.object}
+              initial={{ opacity: 0, y: 24, rotateY: -12 }}
+              animate={{ opacity: 1, y: 0, rotateY: 0 }}
+              exit={{ opacity: 0, y: -12, rotateY: 8 }}
+              transition={{ duration: 0.6, ease: EASE }}
+            >
+              {book.assets ? <BookObject assets={book.assets} className={styles.lead} /> : <PendingVolume book={book} className={styles.board} />}
+            </motion.div>
+          </AnimatePresence>
+          <div className={styles.plinth} />
+        </div>
 
-          <div className={styles.space}>
-            <ol className={styles.row} aria-label="The ten volumes">
-              {books.map((b, i) => (
-                <li key={b.slug} className={`${styles.vol} ${b.assets ? styles.lead : ""}`} data-i={i}>
-                  <button
-                    type="button"
-                    className={styles.volButton}
-                    aria-pressed={i === active}
-                    aria-label={`Volume ${b.number}${b.title ? ` — ${b.title}` : " — title to be announced"}`}
-                    onClick={() => select(i)}
-                  >
-                    {b.assets ? <BookObject assets={b.assets} className={styles.bookObj} /> : <PendingVolume book={b} />}
-                  </button>
-                </li>
-              ))}
+        <div className={styles.side}>
+          {/* The shelf: ten spines; widths follow the manuscript. */}
+          <div className={styles.shelfWrap}>
+            <ol className={styles.shelf} aria-label="The ten volumes">
+              {books.map((b, i) => {
+                const ratio = b.assets ? SPINE_1 : SPINE_1 * (0.5 + (0.5 * pagesOf(b)) / pagesOf(volumeOne));
+                const style = { "--ratio": ratio, "--tone": i } as CSSProperties;
+                return (
+                  <li key={b.slug} className={styles.spineItem}>
+                    <button
+                      type="button"
+                      className={`${styles.spine} ${b.assets ? styles.spineReal : styles.spineCloth}`}
+                      style={style}
+                      aria-pressed={i === active}
+                      aria-label={`Volume ${b.number}${b.title ? `: ${b.title}` : ", title to be announced"}`}
+                      onClick={() => setActive(i)}
+                      onFocus={() => setActive(i)}
+                      onPointerEnter={(e) => e.pointerType === "mouse" && setActive(i)}
+                    >
+                      {b.assets ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={b.assets.spine} alt="" width={b.assets.spineWidth} height={b.assets.height} loading="lazy" decoding="async" draggable={false} />
+                      ) : (
+                        <>
+                          <span className={styles.band} aria-hidden="true" />
+                          <span className={styles.spineNum} aria-hidden="true">
+                            Volume {b.roman}
+                          </span>
+                          <span className={`${styles.band} ${styles.bandLow}`} aria-hidden="true" />
+                        </>
+                      )}
+                    </button>
+                  </li>
+                );
+              })}
             </ol>
+            <div className={styles.ledge} aria-hidden="true" />
+            <p className={styles.shelfNote}>Spine widths follow each volume’s manuscript page count.</p>
           </div>
 
+          {/* The record of the selected volume. */}
           <div className={styles.record} aria-live="polite">
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={book.slug}
                 className={styles.recordInner}
-                initial={{ opacity: 0, y: 14 }}
+                initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.4, ease: EASE }}
               >
                 <Record book={book} />
               </motion.div>
@@ -170,7 +159,7 @@ function Record({ book }: { book: Book }) {
   return (
     <>
       <p className={styles.recordVol}>
-        Volume <span>{book.roman}</span>
+        Volume <span className={styles.recordNum}>{book.roman}</span>
       </p>
       <h3 className={styles.recordTitle}>
         {book.title ?? collection.pending}

@@ -1,21 +1,19 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/animations/gsap";
 import { revealWords, riseIn, scrubTimeline } from "@/lib/animations/scroll";
 import { MQ } from "@/lib/constants/media";
-import Kicker from "@/components/common/Kicker/Kicker";
 import Words from "@/components/common/Words/Words";
 import { cite, stephen } from "@/data/content";
-import { chapter } from "@/data/chapters";
 import styles from "./Stephen.module.css";
 
-const ch = chapter("stephen");
-
 /**
- * VII — The author. No portrait has been supplied, so none is invented:
- * the chapter is typographic and architectural.
- *  1. The name, set as a monument, with the facts of his birth.
+ * The author. No portrait has been supplied, so none is invented.
+ *  1. The name, set in the cover's inscriptional capitals, over Chicago at
+ *     night seen from orbit (NASA): the city he was raised in, and the
+ *     heavens his books read.
  *  2. The lives he has lived, in his own words, rolling past like credits.
  *  3. The 6 × 9 — the dimensions of the cell where, in his words, the
  *     revelation came (and, not by accident, the trim of a book), drawn as
@@ -33,7 +31,8 @@ export default function Stephen() {
       q(`.${styles.wordsReveal}`).forEach((el) => revealWords(el));
       const mm = gsap.matchMedia();
       mm.add(MQ.motion, () => {
-        // 1. The name drifts apart as it passes — the first name left, the last right.
+        // 1. The city drifts slowly behind the name; the name drifts apart as it passes.
+        gsap.fromTo(q(`.${styles.cityImg}`), { yPercent: -6, scale: 1.08 }, { yPercent: 6, scale: 1.02, ease: "none", scrollTrigger: { trigger: q(`.${styles.intro}`)[0], start: "top bottom", end: "bottom top", scrub: true } });
         gsap.fromTo(q(`.${styles.first}`), { xPercent: 4 }, { xPercent: -6, ease: "none", scrollTrigger: { trigger: q(`.${styles.name}`)[0], start: "top bottom", end: "bottom top", scrub: true } });
         gsap.fromTo(q(`.${styles.last}`), { xPercent: -4 }, { xPercent: 6, ease: "none", scrollTrigger: { trigger: q(`.${styles.name}`)[0], start: "top bottom", end: "bottom top", scrub: true } });
 
@@ -66,31 +65,44 @@ export default function Stephen() {
 
   return (
     <section id="stephen" ref={root} className={styles.section} data-tone="dark" aria-labelledby="stephen-title">
-      {/* 1 — The name */}
-      <header className={styles.opening}>
-        <Kicker numeral={ch.numeral}>{stephen.label}</Kicker>
-        <h2 id="stephen-title" className={styles.name}>
-          <span className={styles.first}>Stephen</span>
-          <span className={styles.middle}>W.</span>
-          <span className={styles.last}>Milhouse</span>
-        </h2>
-        <p className={styles.facts} data-rise="">
-          <span>{stephen.born}</span>
-          <span className={styles.factRule} aria-hidden="true" />
-          <span>{stephen.raised}</span>
-        </p>
-      </header>
+      {/* 1 — The name, over the city */}
+      <div className={styles.intro}>
+        <figure className={styles.city}>
+          <div className={styles.cityFrame}>
+            <Image
+              className={styles.cityImg}
+              src="/images/stephen/chicago-night.webp"
+              alt=""
+              fill
+              sizes="100vw"
+            />
+          </div>
+          <figcaption className={styles.cityCaption}>Chicago at night, from the International Space Station · NASA</figcaption>
+        </figure>
+        <header className={styles.opening}>
+          <h2 id="stephen-title" className={styles.name}>
+            <span className={styles.first}>Stephen</span>
+            <span className={styles.middle}>W.</span>
+            <span className={styles.last}>Milhouse</span>
+          </h2>
+          <p className={styles.facts} data-rise="">
+            <span>{stephen.born}</span>
+            <span className={styles.factRule} aria-hidden="true" />
+            <span>{stephen.raised}</span>
+          </p>
+        </header>
 
-      <div className={styles.beats}>
-        {stephen.beats.map((b) => (
-          <article key={b.title} className={styles.beat} data-rise="">
-            <h3 className={styles.beatTitle}>{b.title}</h3>
-            <p>{b.text}</p>
-          </article>
-        ))}
-        <p className={`label ${styles.source}`} data-rise="">
-          {cite(stephen.bioSource)}
-        </p>
+        <div className={styles.beats}>
+          {stephen.beats.map((b) => (
+            <article key={b.title} className={styles.beat} data-rise="">
+              <h3 className={styles.beatTitle}>{b.title}</h3>
+              <p>{b.text}</p>
+            </article>
+          ))}
+          <p className={`label ${styles.source}`} data-rise="">
+            {cite(stephen.bioSource)}
+          </p>
+        </div>
       </div>
 
       {/* 2 — Credits */}
@@ -99,9 +111,8 @@ export default function Stephen() {
           {stephen.sidesLead}
         </p>
         <ol className={styles.roles}>
-          {stephen.sides.map((s, i) => (
+          {stephen.sides.map((s) => (
             <li key={s} className={styles.role}>
-              <span className={styles.roleNum}>{String(i + 1).padStart(2, "0")}</span>
               <span className={styles.roleName}>{s}</span>
             </li>
           ))}

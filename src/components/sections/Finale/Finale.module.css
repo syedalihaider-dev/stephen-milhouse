@@ -36,10 +36,6 @@
   pointer-events: none;
 }
 
-.kicker {
-  position: relative;
-}
-
 .title {
   position: relative;
   display: grid;
@@ -127,7 +123,7 @@
   left: 0;
   right: 0;
   bottom: 7svh;
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: var(--fs-micro);
   letter-spacing: 0.2em;
   text-transform: uppercase;

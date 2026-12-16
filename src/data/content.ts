@@ -84,16 +84,33 @@ export const questions: Extract[] = [
 
 /* ------------------------------------------------------ The bigger picture */
 
+/**
+ * A photograph hung beside a subject. Every plate is a real image from the
+ * NASA image library (public domain; credits as NASA publishes them).
+ * They illustrate the scripture; they are not evidence for the reading.
+ */
+export type Plate = {
+  src: string;
+  alt: string;
+  /** What the photograph actually shows, from NASA's own description. */
+  caption: string;
+  credit: string;
+};
+
 export type Subject = {
   id: string;
-  numeral: string;
   title: string;
   scripture?: { text: string; ref: string };
   extract: Extract;
   /** Editorial context that separates interpretation from established science. */
   context?: string;
-  diagram: "point" | "horizon" | "waters" | "divide" | "matter" | "triad" | "orbit";
+  plate: Plate;
 };
+
+const plate = (id: string, p: Omit<Plate, "src">): Plate => ({
+  src: `/images/plates/${id}.webp`,
+  ...p,
+});
 
 export const biggerPicture = {
   label: "The Bigger Picture",
@@ -103,13 +120,16 @@ export const biggerPicture = {
     source: { section: "About the Book", from: "cover" },
     approved: false,
   } satisfies Extract,
-  note: "Subjects as they appear in Stephen’s working manuscript. The interpretations are the author’s own; where science is mentioned, the context note marks what is established and what is interpretation.",
+  note: "Subjects as they appear in Stephen’s working manuscript. The interpretations are the author’s own; where science is mentioned, the context note marks what is established and what is interpretation. Photographs: NASA image library.",
   subjects: [
     {
       id: "creation",
-      numeral: "I",
       title: "Creation",
-      diagram: "point",
+      plate: plate("creation", {
+        alt: "Towering columns of gas and dust in the Eagle Nebula, seen against a field of stars",
+        caption: "The “Pillars of Creation” in the Eagle Nebula, in near-infrared light",
+        credit: "NASA, ESA / Hubble",
+      }),
       scripture: { text: "In the beginning God created the heaven and the earth.", ref: "Genesis 1:1" },
       extract: {
         text: "You can create and/or make something from nothing if you are GOD, but if you are man, the best you can ever hope to do is make something from something that pre-exists.",
@@ -119,9 +139,12 @@ export const biggerPicture = {
     },
     {
       id: "firmament",
-      numeral: "II",
       title: "The heaven & the firmament",
-      diagram: "horizon",
+      plate: plate("firmament", {
+        alt: "The Moon above the thin blue band of Earth’s atmosphere, photographed from orbit",
+        caption: "The Moon, Earth’s limb and its thin blue atmosphere, from the International Space Station",
+        credit: "NASA · Expedition 51",
+      }),
       scripture: { text: "And God said, Let there be a firmament in the midst of the waters, and let it divide the waters from the waters.", ref: "Genesis 1:6" },
       extract: {
         text: "The heaven (lower case) here is another name for our atmosphere but can also signify the space (firmament) that is home to our sun and moon.",
@@ -131,9 +154,12 @@ export const biggerPicture = {
     },
     {
       id: "waters",
-      numeral: "III",
       title: "The waters of the deep",
-      diagram: "waters",
+      plate: plate("waters", {
+        alt: "Glowing clouds of gas rising like cliffs beneath a starry blue sky",
+        caption: "The “Cosmic Cliffs” of the Carina Nebula, a star-forming region 7,600 light-years away",
+        credit: "NASA, ESA, CSA, STScI / Webb",
+      }),
       scripture: { text: "And the Spirit of God moved upon the face of the waters.", ref: "Genesis 1:2" },
       extract: {
         text: "But what waters were being referred to?? Certainly not any waters on the Earth",
@@ -143,9 +169,12 @@ export const biggerPicture = {
     },
     {
       id: "light",
-      numeral: "IV",
       title: "Light & darkness",
-      diagram: "divide",
+      plate: plate("light", {
+        alt: "A band of sunrise light along Earth’s curved horizon, with night below",
+        caption: "An orbital sunrise over the dark Earth, from the International Space Station",
+        credit: "NASA · Expedition 24",
+      }),
       scripture: { text: "And God saw the light, that it was good: and God divided the light from the darkness.", ref: "Genesis 1:4" },
       extract: {
         text: "GOD is the bringer of light. GOD brought light into the darkness. Therefore darkness was already.",
@@ -155,9 +184,12 @@ export const biggerPicture = {
     },
     {
       id: "dark-matter",
-      numeral: "V",
       title: "Dark matter & dark energy",
-      diagram: "matter",
+      plate: plate("dark-matter", {
+        alt: "A dense cluster of galaxies with a violet haze overlaid across its centre",
+        caption: "Galaxy cluster Abell 1689; the violet overlay maps dark matter inferred from gravitational lensing",
+        credit: "NASA, ESA / Hubble",
+      }),
       extract: {
         text: "Normal (light) matter is separating from dark (matter) as galaxies collide in deep space.",
         source: { section: "Genesis 1:4", volume: 2, from: "manuscript" },
@@ -168,9 +200,12 @@ export const biggerPicture = {
     },
     {
       id: "triad",
-      numeral: "VI",
       title: "Body, soul & spirit",
-      diagram: "triad",
+      plate: plate("triad", {
+        alt: "Earth rising above the grey horizon of the Moon",
+        caption: "Earth rising over the lunar horizon, from the Lunar Reconnaissance Orbiter",
+        credit: "NASA / Goddard / Arizona State University",
+      }),
       scripture: { text: "and I pray God your whole spirit and soul and body be preserved blameless", ref: "1 Thessalonians 5:23" },
       extract: {
         text: "Each man and woman born into this world is a being made of three (3) distinct components",
@@ -180,9 +215,12 @@ export const biggerPicture = {
     },
     {
       id: "scientist",
-      numeral: "VII",
       title: "The ultimate scientist",
-      diagram: "orbit",
+      plate: plate("scientist", {
+        alt: "Thousands of distant galaxies scattered across black space",
+        caption: "Webb’s First Deep Field: galaxy cluster SMACS 0723 and the galaxies behind it",
+        credit: "NASA, ESA, CSA, STScI / Webb",
+      }),
       extract: {
         text: "Try thinking of GOD in more scientific terms. Think of GOD as THE ULTIMATE SCIENTIST.",
         source: { volume: 6, from: "manuscript" },
@@ -436,11 +474,27 @@ export const insightsCopy = {
   label: "Insights & Updates",
   title: "The notebook",
   lede: "Essays, project notes and conversations from Stephen will be published here — nothing has been posted yet.",
+  /** Each channel is pictured by the book it serves: crops of the supplied Volume 1 cover. */
   channels: [
-    { name: "Insights", note: "Essays on Genesis, scripture and science" },
-    { name: "Project updates", note: "News from the ten-volume manuscript" },
-    { name: "Media & interviews", note: "Conversations and appearances" },
-  ],
+    {
+      kind: "insight",
+      name: "Insights",
+      note: "Essays on Genesis, scripture and science",
+      image: { src: "/images/notebook/cover-detail.webp", alt: "Detail of the Volume 1 cover: the gilt title above the Earth held in two hands", caption: "Volume 1 cover, detail" },
+    },
+    {
+      kind: "update",
+      name: "Project updates",
+      note: "News from the ten-volume manuscript",
+      image: { src: "/images/notebook/cover-front-spine.webp", alt: "The front cover and spine of Volume 1, I Know Where GOD Lives", caption: "Volume 1, front cover and spine" },
+    },
+    {
+      kind: "media",
+      name: "Media & interviews",
+      note: "Conversations and appearances",
+      image: { src: "/images/notebook/cover-back.webp", alt: "The back cover of Volume 1, with About the Book and About the Author", caption: "Volume 1, back cover" },
+    },
+  ] as const,
   empty: "No entries yet",
 };
 

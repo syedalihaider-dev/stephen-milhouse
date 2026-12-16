@@ -9,7 +9,8 @@
       monogram, the page, the cell, and the door at the end of the page.
 
    Palette is used sparingly: night and ink carry most chapters, ivory is
-   reserved for two "paper" chapters, gold is light — never decoration.
+   reserved for the "paper" chapters, gold is light — never decoration.
+   The cover's royal purple appears where the book itself is presented.
    ========================================================================== */
 
 :root {
@@ -34,18 +35,46 @@
   --hair: rgb(239 232 218 / 0.14);
   --hair-gold: rgb(184 149 90 / 0.4);
 
-  /* Type */
-  --font-serif: var(--font-instrument-serif), "Instrument Serif", Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-instrument-sans), "Helvetica Neue", Arial, sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+  /* Colour drawn from the Volume 1 cover: royal purple cloth, gilt. */
+  --plum: #2a1540;
+  --plum-2: #3b1d5a;
+  --plum-3: #5a2f86;
+  --gilt: #e2c27f;
 
-  --fs-micro: 0.66rem;
-  --fs-small: clamp(0.8rem, 0.77rem + 0.1vw, 0.88rem);
-  --fs-body: clamp(0.96rem, 0.92rem + 0.18vw, 1.06rem);
-  --fs-lede: clamp(1.15rem, 1rem + 0.6vw, 1.55rem);
-  --fs-h3: clamp(1.7rem, 1.2rem + 1.8vw, 2.9rem);
-  --fs-h2: clamp(2.8rem, 1.4rem + 5.2vw, 7rem);
-  --fs-mega: clamp(4.4rem, 0.8rem + 14vw, 17rem);
+  /* ---------- Type ----------
+     Typefaces are defined once in src/lib/fonts.ts.
+     display: Cinzel — inscriptional capitals, as on the cover (wordmark, monumental caps)
+     serif:   Cormorant Garamond — headings, quotations
+     sans:    Hanken Grotesk — reading text, navigation, buttons
+     label:   the sans, small, tracked capitals — captions and eyebrows */
+  --font-display: var(--font-cinzel), "Trajan Pro", "Times New Roman", serif;
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Garamond, Georgia, serif;
+  --font-sans: var(--font-hanken), "Helvetica Neue", Arial, sans-serif;
+  --font-label: var(--font-sans);
+
+  --fw-light: 300;
+  --fw-regular: 400;
+  --fw-medium: 500;
+
+  /* Sizes (fluid between ~360px and ~1600px) */
+  --fs-micro: 0.7rem;
+  --fs-small: clamp(0.84rem, 0.81rem + 0.1vw, 0.92rem);
+  --fs-body: clamp(1rem, 0.96rem + 0.18vw, 1.1rem);
+  --fs-lede: clamp(1.25rem, 1.08rem + 0.6vw, 1.7rem);
+  --fs-h3: clamp(1.85rem, 1.35rem + 1.8vw, 3.1rem);
+  --fs-h2: clamp(2.6rem, 1.5rem + 4.4vw, 6.2rem);
+  --fs-mega: clamp(4rem, 0.8rem + 12vw, 15rem);
+
+  /* Line heights */
+  --lh-display: 0.98;
+  --lh-heading: 1.04;
+  --lh-quote: 1.22;
+  --lh-body: 1.65;
+
+  /* Tracking */
+  --ls-display: -0.01em;
+  --ls-caps: 0.14em;
+  --ls-label: 0.2em;
 
   /* Space */
   --gutter: clamp(1.15rem, 0.5rem + 3vw, 3.5rem);
@@ -56,16 +85,10 @@
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-veil: cubic-bezier(0.76, 0, 0.24, 1);
 
-  /* Right edge keeps clear of the chapter rail on desktop. */
+  /* Right page edge (kept as a token so sections can share it). */
   --edge-r: var(--gutter);
 
   color-scheme: dark;
-}
-
-@media (min-width: 992px) {
-  :root {
-    --edge-r: calc(var(--gutter) + 4.5rem);
-  }
 }
 
 *,
@@ -87,7 +110,8 @@ body {
   color: var(--text);
   font-family: var(--font-sans);
   font-size: var(--fs-body);
-  line-height: 1.6;
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -119,9 +143,14 @@ h2,
 h3,
 h4 {
   font-family: var(--font-serif);
-  font-weight: 400;
-  line-height: 0.95;
-  letter-spacing: -0.015em;
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-display);
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 img,
@@ -173,12 +202,21 @@ button {
   border: 0;
 }
 
-/* Mono annotation — the documentary voice of the site. */
+/* Small tracked capitals — captions, sources, eyebrows. */
 .label {
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: var(--fs-micro);
-  font-weight: 400;
-  letter-spacing: 0.16em;
+  font-weight: var(--fw-medium);
+  line-height: 1.5;
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+}
+
+/* Inscriptional capitals, as on the cover. */
+.caps {
+  font-family: var(--font-display);
+  font-weight: var(--fw-regular);
+  letter-spacing: var(--ls-caps);
   text-transform: uppercase;
 }
 

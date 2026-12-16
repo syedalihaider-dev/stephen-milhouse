@@ -1,164 +1,300 @@
 .section {
+  --tone-0: hsl(276 44% 27%);
   position: relative;
-  background:
-    radial-gradient(60% 45% at 50% 62%, rgb(22 33 61 / 0.75), transparent 75%),
-    linear-gradient(180deg, var(--night) 0%, var(--ink) 100%);
-}
-
-/* ---------- Static layout ---------- */
-.stage {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 2.5rem;
+  overflow: clip;
   padding: var(--section-pad) var(--edge-r) var(--section-pad) var(--gutter);
+  /* Royal purple from the cover, falling to night at the edges. */
+  background:
+    radial-gradient(60% 55% at 28% 58%, rgb(90 47 134 / 0.55), transparent 70%),
+    radial-gradient(50% 50% at 85% 30%, rgb(59 29 90 / 0.5), transparent 70%),
+    linear-gradient(180deg, var(--ink) 0%, var(--plum) 18%, var(--plum) 82%, var(--ink) 100%);
 }
 
+/* ---------- Head ---------- */
 .head {
   display: grid;
-  gap: 1.3rem;
-  max-width: 44rem;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 1.5rem;
+  row-gap: 1.4rem;
+  align-items: end;
+  margin-bottom: clamp(3rem, 6vw, 5.5rem);
 }
 
 .title {
+  grid-column: 1 / 8;
   font-size: var(--fs-h2);
-  line-height: 0.92;
+  font-weight: var(--fw-light);
+  line-height: var(--lh-display);
 }
 
 .title em {
   display: block;
-  color: var(--gold-soft);
+  color: var(--gilt);
 }
 
 .lede {
-  max-width: 34rem;
-  color: var(--text-muted);
+  grid-column: 9 / 13;
+  max-width: 28rem;
+  color: rgb(239 232 218 / 0.72);
 }
 
-.counter {
-  display: flex;
-  align-items: baseline;
-  gap: 0.6rem;
-  font-family: var(--font-serif);
-  font-size: clamp(3.5rem, 2rem + 6vw, 9rem);
-  line-height: 0.8;
-  color: var(--ivory);
+/* ---------- Layout ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  gap: clamp(2.5rem, 4vw, 5rem);
+  align-items: end;
 }
 
-.counterOf {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.16em;
-  color: var(--text-faint);
+/* ---------- Showcase: the selected volume in a gilt halo ---------- */
+.showcase {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: clamp(24rem, 44vw, 38rem);
+  perspective: 1600px;
 }
 
-.space {
-  margin-inline: calc(var(--gutter) * -1) calc(var(--edge-r) * -1);
+/* The light behind the book: the cover's halo, warm gold into purple. */
+.halo {
+  position: absolute;
+  inset: 4% 2% 12%;
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, rgb(242 210 140 / 0.5), rgb(226 194 127 / 0.18) 45%, rgb(122 64 170 / 0.22) 70%, transparent 100%);
+  filter: blur(8px);
 }
 
-.row {
-  display: flex;
-  align-items: flex-end;
-  gap: 1.6rem;
-  padding: 2rem var(--gutter) 2.5rem;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-  perspective: 1400px;
+.halo::after {
+  content: "";
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  border: 1px solid rgb(226 194 127 / 0.18);
 }
 
-.row::-webkit-scrollbar {
-  display: none;
+.object {
+  position: relative;
+  z-index: 1;
+  transform-style: preserve-3d;
 }
 
-.vol {
-  flex: none;
-  scroll-snap-align: center;
-  --vol-h: min(56vw, 21rem);
-  --book-h: var(--vol-h);
+.lead,
+.board {
+  --book-h: clamp(17rem, 30vw, 27rem);
 }
 
 .lead {
-  --vol-h: min(64vw, 24rem);
+  --ry: -24deg;
+  --rx: 3deg;
 }
 
-.volButton {
-  display: block;
-  border-radius: 2px;
-  transition: transform 0.6s var(--ease-out);
+/* The plinth: a soft ellipse of light the book stands on. */
+.plinth {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: 5%;
+  height: 9%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(226 194 127 / 0.32), rgb(226 194 127 / 0.06) 70%, transparent);
+  border-top: 1px solid rgb(226 194 127 / 0.12);
 }
 
-.volButton[aria-pressed="true"] {
-  transform: translateY(-10px);
+/* ---------- Side: shelf + record ---------- */
+.side {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3rem);
+  padding-bottom: 2rem;
 }
 
-.vol .bookObj {
-  --book-h: var(--vol-h);
-  --ry: -14deg;
+/* Wide screens: the shelf and its record side by side, on one baseline. */
+@media (min-width: 1200px) {
+  .side {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: end;
+    column-gap: clamp(2.5rem, 4vw, 4rem);
+  }
+
+  .record {
+    padding-bottom: 1.6rem;
+  }
 }
 
-.volButton :global(*) {
-  pointer-events: none;
+.shelfWrap {
+  --sh: clamp(13rem, 21vw, 19.5rem);
+  position: relative;
 }
 
+.shelf {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  min-height: calc(var(--sh) + 1.25rem);
+  padding: 1.25rem 0.25rem 0;
+}
+
+.spineItem {
+  flex: none;
+}
+
+.spine {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  justify-items: center;
+  width: calc(var(--sh) * var(--ratio));
+  height: var(--sh);
+  overflow: hidden;
+  border-radius: 2px 2px 0 0;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.25), 6px 0 10px -6px rgb(0 0 0 / 0.6);
+  transition: transform 0.6s var(--ease-out), box-shadow 0.6s ease, filter 0.4s ease;
+}
+
+.spine:hover,
+.spine[aria-pressed="true"] {
+  transform: translateY(-0.9rem);
+}
+
+.spine[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px rgb(226 194 127 / 0.55), 0 18px 28px -14px rgb(0 0 0 / 0.75), 0 0 24px -6px rgb(226 194 127 / 0.45);
+}
+
+.spine:focus-visible {
+  outline-offset: 3px;
+}
+
+.spineReal img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+}
+
+/* Cloth spines, toned like PendingVolume's boards. */
+.spineCloth {
+  --cloth: hsl(calc(276 - var(--tone) * 4.5) calc(44% - var(--tone) * 1.6%) calc(34% - var(--tone) * 1.3%));
+  --cloth-dark: hsl(calc(276 - var(--tone) * 4.5) calc(40% - var(--tone) * 1.6%) calc(18% - var(--tone) * 0.6%));
+  padding: calc(var(--sh) * 0.06) 0;
+  background:
+    repeating-linear-gradient(0deg, rgb(255 255 255 / 0.03) 0 1px, transparent 1px 3px),
+    linear-gradient(90deg, var(--cloth-dark) 0%, var(--cloth) 38%, var(--cloth) 62%, var(--cloth-dark) 100%);
+}
+
+.spineCloth:not([aria-pressed="true"]):not(:hover) {
+  filter: brightness(0.9);
+}
+
+/* Gilt bands at head and foot, as on a bound spine. */
+.band {
+  width: 70%;
+  height: 4px;
+  border-top: 1px solid rgb(226 194 127 / 0.7);
+  border-bottom: 1px solid rgb(226 194 127 / 0.7);
+}
+
+.bandLow {
+  align-self: end;
+}
+
+/* Lettered down the spine, as bound volumes are. */
+.spineNum {
+  align-self: center;
+  writing-mode: vertical-rl;
+  font-family: var(--font-display);
+  font-size: max(0.56rem, calc(var(--sh) * 0.036));
+  line-height: 1;
+  letter-spacing: 0.22em;
+  white-space: nowrap;
+  color: var(--gilt);
+}
+
+/* The ledge the volumes stand on. */
+.ledge {
+  height: 10px;
+  margin-inline: -0.75rem;
+  border-top: 1px solid rgb(226 194 127 / 0.45);
+  background: linear-gradient(180deg, rgb(20 10 32 / 0.9), rgb(20 10 32 / 0));
+  box-shadow: 0 -12px 22px -14px rgb(226 194 127 / 0.35);
+}
+
+/* Wraps to the shelf's width instead of setting it. */
+.shelfNote {
+  width: 0;
+  min-width: 100%;
+  margin-top: 0.5rem;
+  font-family: var(--font-label);
+  font-size: 0.64rem;
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: rgb(239 232 218 / 0.5);
+}
+
+/* ---------- Record ---------- */
 .record {
-  min-height: 15rem;
+  min-height: 15.5rem;
+  max-width: 34rem;
 }
 
 .recordInner {
   display: grid;
-  gap: 1.2rem;
+  gap: 1.1rem;
 }
 
 .recordVol {
-  font-family: var(--font-mono);
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-family: var(--font-label);
   font-size: var(--fs-micro);
-  letter-spacing: 0.18em;
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: rgb(239 232 218 / 0.62);
 }
 
-.recordVol span {
-  margin-left: 0.4rem;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 1.4rem;
-  letter-spacing: 0;
-  color: var(--gold);
+.recordNum {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  letter-spacing: 0.06em;
+  color: var(--gilt);
 }
 
 .recordTitle {
-  font-size: clamp(1.9rem, 1.3rem + 1.8vw, 3rem);
-  line-height: 1;
+  font-size: clamp(1.9rem, 1.35rem + 1.6vw, 3rem);
+  font-weight: var(--fw-regular);
+  line-height: 1.05;
 }
 
 .recordTitle em {
   display: block;
-  margin-top: 0.35rem;
-  font-size: 0.6em;
-  color: var(--gold-soft);
+  margin-top: 0.3rem;
+  font-size: 0.62em;
+  color: var(--gilt);
 }
 
 .facts {
   display: grid;
-  border-top: 1px solid var(--hair);
+  border-top: 1px solid rgb(226 194 127 / 0.22);
 }
 
 .facts > div {
   display: grid;
   grid-template-columns: 7rem minmax(0, 1fr);
   gap: 1rem;
-  padding: 0.55rem 0;
-  border-bottom: 1px solid var(--hair);
+  padding: 0.6rem 0;
+  border-bottom: 1px solid rgb(226 194 127 / 0.22);
   font-size: var(--fs-small);
 }
 
 .facts dt {
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.16em;
+  font-family: var(--font-label);
+  font-size: 0.64rem;
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
-  color: var(--text-faint);
+  color: rgb(239 232 218 / 0.5);
   padding-top: 0.15rem;
 }
 
@@ -167,85 +303,58 @@
   flex-wrap: wrap;
   gap: 1rem 1.5rem;
   align-items: center;
+  padding-top: 0.4rem;
 }
 
-/* ---------- Motion layout (desktop): the camera travels the row ---------- */
-@media (min-width: 992px) {
-  :global(html[data-motion="on"]) .travel {
-    height: 480svh;
+@media (prefers-reduced-motion: reduce) {
+  .spine {
+    transition: none;
+  }
+}
+
+/* ---------- Tablet and phone ---------- */
+@media (max-width: 991.98px) {
+  .title,
+  .lede {
+    grid-column: 1 / -1;
   }
 
-  :global(html[data-motion="on"]) .stage {
-    position: sticky;
-    top: 0;
-    height: 100svh;
-    display: block;
-    padding: 0;
-    overflow: clip;
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  :global(html[data-motion="on"]) .head {
-    position: absolute;
-    z-index: 2;
-    top: calc(var(--header-h) + 2rem);
-    left: var(--gutter);
-    max-width: 30rem;
-    gap: 1rem;
+  .showcase {
+    height: clamp(20rem, 70vw, 28rem);
   }
 
-  :global(html[data-motion="on"]) .title {
-    font-size: clamp(2.4rem, 1rem + 3vw, 4.2rem);
+  .lead,
+  .board {
+    --book-h: clamp(14rem, 52vw, 20rem);
   }
 
-  :global(html[data-motion="on"]) .lede {
-    font-size: var(--fs-small);
+  .shelfWrap {
+    --sh: clamp(11rem, 42vw, 15rem);
+    margin-inline: calc(var(--gutter) * -1) calc(var(--edge-r) * -1);
+    padding-inline: var(--gutter) var(--edge-r);
+    overflow-x: auto;
+    scrollbar-width: none;
   }
 
-  :global(html[data-motion="on"]) .counter {
-    position: absolute;
-    top: calc(var(--header-h) + 1.5rem);
-    right: var(--edge-r);
+  .shelfWrap::-webkit-scrollbar {
+    display: none;
   }
 
-  :global(html[data-motion="on"]) .space {
-    position: absolute;
-    inset: 0;
-    margin: 0;
-    perspective: 1500px;
-    perspective-origin: 50% 45%;
+  .shelf,
+  .ledge {
+    width: max-content;
+    min-width: 100%;
   }
 
-  :global(html[data-motion="on"]) .row {
-    position: absolute;
-    inset: 0;
-    display: block;
-    padding: 0;
-    overflow: visible;
-    transform-style: preserve-3d;
+  .shelf {
+    justify-content: center;
   }
 
-  :global(html[data-motion="on"]) .vol {
-    position: absolute;
-    left: 58%;
-    top: 56%;
-    --vol-h: min(42svh, 22rem);
-    will-change: transform, opacity;
-  }
-
-  :global(html[data-motion="on"]) .lead {
-    --vol-h: min(52svh, 27rem);
-  }
-
-  :global(html[data-motion="on"]) .volButton[aria-pressed="true"] {
-    transform: none;
-  }
-
-  :global(html[data-motion="on"]) .record {
-    position: absolute;
-    z-index: 2;
-    left: var(--gutter);
-    bottom: 4.5rem;
-    width: min(28rem, 30vw);
-    min-height: 0;
+  .ledge {
+    margin-inline: 0;
   }
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { gsap } from "./gsap";
+import { prefersReducedMotion } from "@/lib/constants/media";
 
 /**
  * Reusable scroll choreography. Chapters that tell a story over scroll are
@@ -29,7 +30,7 @@ export function scrubTimeline(section: Element, { start = "top top", end = "bott
  */
 export function revealWords(root: Element, { start = "top 82%", stagger = 0.035, delay = 0 } = {}) {
   const words = root.querySelectorAll("[data-w]");
-  if (!words.length) return;
+  if (!words.length || prefersReducedMotion()) return;
   gsap.fromTo(
     words,
     { yPercent: 110 },
@@ -40,7 +41,7 @@ export function revealWords(root: Element, { start = "top 82%", stagger = 0.035,
 /** Generic fade-rise for blocks marked [data-rise] inside a root. */
 export function riseIn(root: Element, { start = "top 85%", stagger = 0.08 } = {}) {
   const items = root.querySelectorAll("[data-rise]");
-  if (!items.length) return;
+  if (!items.length || prefersReducedMotion()) return;
   gsap.fromTo(
     items,
     { autoAlpha: 0, y: 28 },

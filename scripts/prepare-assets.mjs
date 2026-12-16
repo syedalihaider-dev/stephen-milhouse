@@ -1,8 +1,7 @@
 /**
  * Derives every web asset from the official, client-supplied wraparound cover
  * (public/images/stephen-milhouse-book-cover.jpg). Nothing here is generated
- * artwork: each output is a crop or resize of the supplied file, plus the
- * original brand mark for icons.
+ * artwork: each output is a crop or resize of the supplied file.
  *
  *   node scripts/prepare-assets.mjs
  *
@@ -10,7 +9,7 @@
  * x = 812: back cover 0–721, spine 723–811, front cover 813–1535.
  */
 import sharp from "sharp";
-import { mkdir, readFile } from "node:fs/promises";
+import { mkdir } from "node:fs/promises";
 import path from "node:path";
 
 const root = path.resolve(import.meta.dirname, "..");
@@ -36,9 +35,9 @@ for (const [name, region] of Object.entries(CROPS)) {
   }
 }
 
-// Icons from the brand mark.
-const mark = await readFile(path.join(root, "src/app/icon.svg"));
-await sharp(mark, { density: 600 }).resize(180, 180).png().toFile(path.join(root, "src/app/apple-icon.png"));
+// Icons (src/app/icon.png, apple-icon.png) are the wordmark's Cinzel "M" in
+// gilt on the cover's plum, rendered once from the live font; they are not
+// regenerated here.
 
 // Open Graph: the real front cover on a midnight field, with the wordmark set
 // as text (rendered here, at build time, into a static image).

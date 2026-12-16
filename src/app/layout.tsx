@@ -1,35 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, Instrument_Sans, Instrument_Serif } from "next/font/google";
 import Header from "@/components/chrome/Header/Header";
 import Opening from "@/components/chrome/Opening/Opening";
-import ChapterRail from "@/components/chrome/ChapterRail/ChapterRail";
 import SmoothScroll from "@/components/common/SmoothScroll/SmoothScroll";
 import OrderDialog from "@/components/common/OrderDialog/OrderDialog";
 import { site } from "@/data/site";
+import { fontVariables } from "@/lib/fonts";
 import "./globals.css";
-
-const serif = Instrument_Serif({
-  variable: "--font-instrument-serif",
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  display: "swap",
-});
-
-const sans = Instrument_Sans({
-  variable: "--font-instrument-sans",
-  subsets: ["latin"],
-  axes: ["wdth"],
-  display: "swap",
-});
-
-const mono = IBM_Plex_Mono({
-  variable: "--font-plex-mono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  display: "swap",
-  preload: false,
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -75,7 +51,7 @@ const introScript = `try{var d=document.documentElement;if(sessionStorage.getIte
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={fontVariables} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: introScript }} />
       </head>
@@ -85,7 +61,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <Opening />
         <Header />
-        <ChapterRail />
         {children}
         <OrderDialog />
         <SmoothScroll />

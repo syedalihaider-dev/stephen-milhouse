@@ -6,17 +6,14 @@ import { gsap, useGSAP } from "@/lib/animations/gsap";
 import { revealWords, riseIn } from "@/lib/animations/scroll";
 import { MQ } from "@/lib/constants/media";
 import { scrollToHash } from "@/lib/store";
-import Kicker from "@/components/common/Kicker/Kicker";
 import Words from "@/components/common/Words/Words";
 import BookObject from "@/components/common/BookObject/BookObject";
 import Button from "@/components/common/Button/Button";
 import OrderButton from "@/components/common/OrderDialog/OrderButton";
 import { volumeOne } from "@/data/books";
 import { cite, featured } from "@/data/content";
-import { chapter } from "@/data/chapters";
 import styles from "./Featured.module.css";
 
-const ch = chapter("volume-one");
 const REST = 24;
 
 type Face = "front" | "spine" | "back";
@@ -84,7 +81,6 @@ export default function Featured() {
     <section id="volume-one" ref={root} className={styles.section} data-tone="dark" aria-labelledby="featured-title">
       <div className={styles.inner}>
         <header className={styles.head}>
-          <Kicker numeral={ch.numeral}>{featured.label}</Kicker>
           <Words as="h2" id="featured-title" className={styles.title} text={volumeOne.title!} accent={["GOD"]} />
           <p className={styles.titleLine} data-rise="">
             {volumeOne.titleLine}

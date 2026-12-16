@@ -138,7 +138,6 @@ export default function Header() {
                       exit={{ y: "-110%" }}
                       transition={{ duration: 0.8, ease: EASE, delay: 0.18 + i * 0.05 }}
                     >
-                      <span className={styles.menuNum}>{String(i + 1).padStart(2, "0")}</span>
                       {item.label}
                     </motion.a>
                   </li>
@@ -151,7 +150,7 @@ export default function Header() {
               animate={{ opacity: 1, transition: { delay: 0.5, duration: 0.6 } }}
               exit={{ opacity: 0, transition: { duration: 0.2 } }}
             >
-              <p className="label">Volume I of X</p>
+              <p className="label">Volume I · the first of ten</p>
               <p className={styles.menuTitle}>
                 {volumeOne.title}
                 <em>{volumeOne.titleLine}</em>

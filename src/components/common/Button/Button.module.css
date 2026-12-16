@@ -1,4 +1,4 @@
-/* Buttons speak in the mono voice; the arrow travels, never bounces. */
+/* Buttons: small tracked capitals in the sans; the arrow travels, never bounces. */
 .button {
   position: relative;
   display: inline-flex;
@@ -7,9 +7,10 @@
   gap: 1rem;
   min-height: 52px;
   padding: 0 1.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.16em;
+  font-family: var(--font-label);
+  font-size: 0.74rem;
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   white-space: nowrap;
   isolation: isolate;
@@ -65,7 +66,7 @@
 }
 
 .primary::before {
-  background: var(--gold);
+  background: linear-gradient(180deg, var(--gold-soft), var(--gold));
 }
 
 /* outline: hairline frame; hover fills ivory */

@@ -65,15 +65,9 @@ The material is Stephen's own published wording. Please confirm he is comfortabl
 
 These lines were written for the site. They are labels and navigation, not claims, but Stephen should see them:
 
-- **Chapter names** on the right-hand index: "Where GOD lives", "The questions", "The bigger picture", "Inside Volume I", "Ten volumes", "Volume I", "The author", "In his words", "The notebook", "Begin".
-- **Locator lines** in the left margin. Each is a scripture reference (KJV), a manuscript page range, or a fact from the back cover:
-  - Genesis 1:1, 2:6, 1:6 and 1:3;
-  - "Manuscript pp. 1–177" and "pp. 1–1900";
-  - "Born July 6th, 1959";
-  - "From the manuscript";
-  - "Forthcoming".
-- **Diagrams** in "The Bigger Picture" are simple line drawings made for the site. Each is captioned "drawn for this site; not from the manuscript". They are not manuscript illustrations.
-- **Volumes 2–10** are shown as blank, blind-stamped cloth boards marked "Unprinted", with "Title to be announced". No covers were invented.
+- **Section headings** written for the site, such as "In his words" and "Extracts from the working manuscript, exactly as Stephen wrote them."
+- **Photographs** in "The Bigger Picture" come from the NASA image library (public domain). Each print carries a caption taken from NASA's own description of the image and a credit line. They illustrate the scripture beside them; they are not presented as evidence for Stephen's reading. See section 7.
+- **Volumes 2–10** are shown as plain purple cloth boards and spines with a gilt volume numeral and "Forthcoming", with "Title to be announced". No covers were invented. Spine widths on the shelf follow each volume's manuscript page count.
 - **The opening sequence** reads "Where does GOD live?", the central question already used in the brief. The hero pairs the title with the tagline "And it's not where you think."
 
 ## 5. Science and interpretation
@@ -102,4 +96,9 @@ Personal email addresses appear in the manuscript. They have deliberately **not*
 ## 7. Assets
 
 - The Volume 1 cover is the supplied wraparound file, cropped into front, spine and back (`npm run assets` regenerates them). No artwork was generated or altered.
+- **Photography** (all from the NASA image library, public domain; credit lines shown on the page):
+  - "The Bigger Picture": Pillars of Creation (NASA, ESA / Hubble); the Moon over Earth's atmosphere (NASA, Expedition 51); the Cosmic Cliffs of the Carina Nebula (NASA, ESA, CSA, STScI / Webb); an orbital sunrise (NASA, Expedition 24); galaxy cluster Abell 1689 (NASA, ESA / Hubble); Earth rising over the Moon (NASA / Goddard / Arizona State University); Webb's First Deep Field (NASA, ESA, CSA, STScI / Webb).
+  - "Meet Stephen": Chicago at night, photographed from the International Space Station (NASA, Expedition 7).
+  - Files are in `public/images/plates/` and `public/images/stephen/`. Please confirm Stephen is happy with these pairings.
+- **The notebook** pictures each channel with a crop of the supplied Volume 1 cover (front detail, front and spine, back cover). Nothing new was drawn.
 - The manuscript `.docx` files were moved from `public/` to `content-source/manuscripts/`. In `public/` anyone could have downloaded them from the live site. They are about 75 MB; decide whether they belong in the repository at all.

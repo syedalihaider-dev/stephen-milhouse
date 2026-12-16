@@ -74,7 +74,7 @@
   align-items: center;
   gap: 0.9rem;
   min-height: 44px;
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: 0.72rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -156,14 +156,6 @@
   color: var(--gold-soft);
   padding-left: 1rem;
   font-style: italic;
-}
-
-.menuNum {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.16em;
-  color: var(--gold);
-  font-style: normal;
 }
 
 .menuAside {

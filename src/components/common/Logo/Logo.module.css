@@ -1,40 +1,43 @@
 .logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.85rem;
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: var(--fw-regular);
+  font-size: 0.98rem;
   line-height: 1;
-}
-
-.mark {
-  width: auto;
-  height: 1.9em;
-  flex: none;
-}
-
-.light {
-  fill: var(--gold);
-}
-
-.word {
-  font-family: var(--font-serif);
-  font-size: 1.12em;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
   white-space: nowrap;
+  /* Optical: tracking adds space after the last letter. */
+  margin-right: -0.24em;
 }
 
-.word em {
-  font-style: italic;
-  color: var(--gold);
-  letter-spacing: 0.04em;
+.initial {
+  color: var(--gold-soft);
 }
 
+/* Footer: stacked, with a gilt hairline between the lines. */
 .stacked {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1.2rem;
+  display: inline-grid;
+  justify-items: start;
+  gap: 0.7rem;
+  font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.2rem);
+  letter-spacing: 0.18em;
 }
 
-.stacked .mark {
-  height: 3.2em;
+.line {
+  display: block;
+}
+
+.rule {
+  display: block;
+  width: 3.5rem;
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+
+@media (max-width: 420px) {
+  .logo:not(.stacked) {
+    font-size: 0.82rem;
+    letter-spacing: 0.18em;
+  }
 }

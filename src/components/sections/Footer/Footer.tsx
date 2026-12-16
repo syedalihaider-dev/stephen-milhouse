@@ -86,7 +86,7 @@ export default function Footer() {
         <p>
           © {site.copyrightYear} {site.author}. All rights reserved.
         </p>
-        <p className={styles.colophon}>Set in Instrument Serif, Instrument Sans &amp; IBM Plex Mono · Genesis 1–9, King James Version</p>
+        <p className={styles.colophon}>Set in Cinzel, Cormorant Garamond &amp; Hanken Grotesk · Genesis 1–9, King James Version</p>
         <ul className={styles.legal}>
           {legalPages.map((p) => (
             <li key={p.href}>

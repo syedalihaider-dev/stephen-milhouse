@@ -5,16 +5,13 @@ import { gsap, ScrollTrigger, useGSAP } from "@/lib/animations/gsap";
 import { riseIn, scrubTimeline } from "@/lib/animations/scroll";
 import { MQ } from "@/lib/constants/media";
 import { scrollToHash } from "@/lib/store";
-import Kicker from "@/components/common/Kicker/Kicker";
 import Button from "@/components/common/Button/Button";
 import OrderButton from "@/components/common/OrderDialog/OrderButton";
 import { volumeOne } from "@/data/books";
 import { finale } from "@/data/content";
-import { chapter } from "@/data/chapters";
 import NewsletterForm from "./NewsletterForm";
 import styles from "./Finale.module.css";
 
-const ch = chapter("begin");
 
 /**
  * X — Begin. The door.
@@ -104,9 +101,6 @@ export default function Finale() {
           {/* The night beyond it. */}
           <div className={styles.night}>
             <div className={styles.glow} aria-hidden="true" />
-            <div className={styles.kicker}>
-              <Kicker numeral={ch.numeral}>{finale.label}</Kicker>
-            </div>
             <h2 id="finale-title" className={styles.title}>
               <span className={styles.line}>
                 <span>{finale.title[0]}</span>

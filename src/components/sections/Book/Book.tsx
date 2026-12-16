@@ -5,14 +5,11 @@ import { gsap, useGSAP } from "@/lib/animations/gsap";
 import { scrubTimeline, riseIn } from "@/lib/animations/scroll";
 import { MQ } from "@/lib/constants/media";
 import { getLenis } from "@/lib/store";
-import Kicker from "@/components/common/Kicker/Kicker";
 import { volumeOne } from "@/data/books";
 import { insideVolume } from "@/data/content";
-import { chapter } from "@/data/chapters";
 import Page, { type PageData } from "./Page";
 import styles from "./Book.module.css";
 
-const ch = chapter("inside");
 
 /** The opening pages of the manuscript, in order. */
 const PAGES: PageData[] = [
@@ -104,7 +101,6 @@ export default function Book() {
       <div ref={travel} className={styles.travel}>
         <div className={styles.stage}>
           <header className={styles.head}>
-            <Kicker numeral={ch.numeral}>{insideVolume.label}</Kicker>
             <h2 id="inside-title" className={styles.title} data-rise="">
               Open the book.
               <em> Read where it begins.</em>
@@ -120,7 +116,6 @@ export default function Book() {
               {PAGES.map((p, i) => (
                 <li key={p.label}>
                   <button type="button" className={styles.tocItem} data-spread={spreadOf(i)} onClick={() => toPage(i)}>
-                    <span className={styles.tocNum}>{i === 0 ? "i" : String(i).padStart(2, "0")}</span>
                     <span>{p.label}</span>
                   </button>
                 </li>

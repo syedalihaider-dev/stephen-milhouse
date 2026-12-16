@@ -4,12 +4,9 @@ import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/animations/gsap";
 import { scrubTimeline } from "@/lib/animations/scroll";
 import { MQ } from "@/lib/constants/media";
-import Kicker from "@/components/common/Kicker/Kicker";
 import { centralQuestion, cite, questions } from "@/data/content";
-import { chapter } from "@/data/chapters";
 import styles from "./Question.module.css";
 
-const ch = chapter("question");
 
 /** Where each question stands in space when it reaches the reader (vw / svh). */
 const PLACES = [
@@ -72,13 +69,6 @@ export default function Question() {
           .fromTo(q(`.${styles.mistText}`), { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, stagger: 0.15, duration: 0.5 }, a + 3.6)
           .to({}, { duration: 0.6 });
 
-        // Counter follows the questions.
-        items.forEach((_, i) => {
-          tl.call(() => {
-            const c = root.current?.querySelector<HTMLElement>(`.${styles.counterNow}`);
-            if (c) c.textContent = String(i + 1).padStart(2, "0");
-          }, [], O + i * 1.15 + 0.5);
-        });
       });
     },
     { scope: root }
@@ -88,7 +78,6 @@ export default function Question() {
     <section id="question" ref={root} className={styles.section} data-tone="dark" aria-labelledby="question-title">
       <div className={styles.stage}>
         <div className={styles.head}>
-          <Kicker numeral={ch.numeral}>{ch.title}</Kicker>
           <h2 id="question-title" className={styles.title}>
             {centralQuestion.question}
           </h2>
@@ -114,7 +103,7 @@ export default function Question() {
         </ol>
 
         <p className={styles.counter} aria-hidden="true">
-          <span className={styles.counterNow}>01</span> / {String(questions.length).padStart(2, "0")} — questions from the manuscript
+          Questions from the manuscript
         </p>
 
         <figure className={styles.answer}>
