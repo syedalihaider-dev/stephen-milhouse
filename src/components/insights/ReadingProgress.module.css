@@ -1,0 +1,14 @@
+.track {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 121;
+  height: 2px;
+  pointer-events: none;
+}
+
+.bar {
+  height: 100%;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left center;
+}

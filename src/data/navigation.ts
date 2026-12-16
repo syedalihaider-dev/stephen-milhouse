@@ -14,7 +14,7 @@ export const primaryNav: NavItem[] = [
   { label: "Inside the Book", href: "/#inside" },
   { label: "The Big Picture", href: "/the-big-picture" },
   { label: "About Stephen", href: "/about-stephen" },
-  { label: "Insights", href: "/#insights" },
+  { label: "Insights", href: "/insights" },
 ];
 
 /** "/#chapter" → "#chapter" when the link points at the homepage. */
@@ -27,9 +27,9 @@ export const plannedPages: PlannedPage[] = [
   { label: "The Series", href: "/the-series", ready: true },
   { label: "The Big Picture", href: "/the-big-picture", ready: true },
   { label: "About Stephen", href: "/about-stephen", ready: true },
-  { label: "Insights & Updates", href: "/insights", ready: false },
-  { label: "Media & Interviews", href: "/media", ready: false },
-  { label: "Contact", href: "/contact", ready: false },
+  { label: "Insights & Updates", href: "/insights", ready: true },
+  { label: "Media & Interviews", href: "/media", ready: true },
+  { label: "Contact", href: "/contact", ready: true },
   { label: "Store", href: "/store", ready: false },
 ];
 

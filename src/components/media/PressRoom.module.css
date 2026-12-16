@@ -1,0 +1,225 @@
+.section {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: clamp(2.5rem, 7vw, 7rem);
+  padding: var(--section-pad) var(--gutter);
+  background: var(--ivory);
+  color: var(--paper-ink);
+}
+
+/* ---------- The cover ---------- */
+.cover {
+  position: sticky;
+  top: calc(var(--header-h) + 2rem);
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  perspective: 1600px;
+}
+
+.book {
+  width: min(100%, 26rem);
+  transform: rotateY(-6deg);
+  transform-style: preserve-3d;
+  box-shadow:
+    1px 0 0 rgb(23 21 15 / 0.2),
+    30px 40px 60px -30px rgb(23 21 15 / 0.55);
+}
+
+.book img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.caption {
+  font-size: var(--fs-micro);
+  letter-spacing: 0.05em;
+  color: rgb(23 21 15 / 0.55);
+}
+
+/* ---------- Text ---------- */
+.text {
+  display: grid;
+  gap: 1.1rem;
+  max-width: 44rem;
+}
+
+.label {
+  font-family: var(--font-label);
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--bronze);
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-light);
+  line-height: var(--lh-heading);
+  text-wrap: balance;
+}
+
+.lede {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: rgb(23 21 15 / 0.72);
+}
+
+.sub {
+  margin-top: clamp(1.4rem, 3vw, 2.2rem);
+  padding-bottom: 0.7rem;
+  border-bottom: 2px solid var(--paper-ink);
+  font-family: var(--font-display);
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-regular);
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
+}
+
+/* Fact sheet */
+.facts {
+  display: grid;
+}
+
+.fact {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid rgb(23 21 15 / 0.16);
+}
+
+.fact dt {
+  font-family: var(--font-label);
+  font-size: var(--fs-small);
+  color: rgb(23 21 15 / 0.55);
+}
+
+.fact dd {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  line-height: 1.35;
+}
+
+/* About the book */
+.about {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.about blockquote {
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 1.05rem + 0.35vw, 1.4rem);
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.about figcaption {
+  font-family: var(--font-label);
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--bronze);
+}
+
+/* Resources, each with its true status */
+.resources {
+  display: grid;
+}
+
+.resource {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr) auto;
+  align-items: baseline;
+  gap: 0.3rem 1.2rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid rgb(23 21 15 / 0.16);
+}
+
+.resName {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+}
+
+.resDetail {
+  font-size: var(--fs-small);
+  color: rgb(23 21 15 / 0.62);
+}
+
+.resStatus {
+  font-family: var(--font-label);
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgb(23 21 15 / 0.45);
+}
+
+.resource[data-status="available"] .resStatus {
+  color: var(--bronze);
+}
+
+.contact {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+}
+
+.pending {
+  max-width: 34rem;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: rgb(23 21 15 / 0.72);
+}
+
+.mail {
+  font-family: var(--font-serif);
+  font-size: var(--fs-lede);
+  border-bottom: 1px solid var(--bronze);
+}
+
+@media (max-width: 767.98px) {
+  .section {
+    grid-template-columns: 1fr;
+  }
+
+  .cover {
+    position: static;
+  }
+
+  .book {
+    width: min(70%, 18rem);
+    transform: none;
+  }
+
+  .resource {
+    grid-template-columns: 1fr;
+  }
+
+  .fact {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+}
+
+.contact .sub {
+  justify-self: stretch;
+}
+
+/* Tablets: name and status on one line, the detail beneath. */
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .resource {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .resDetail {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+}

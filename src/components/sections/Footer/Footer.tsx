@@ -5,6 +5,9 @@ import { legalPages, plannedPages, primaryNav, type PlannedPage } from "@/data/n
 import { contact, site, socials } from "@/data/site";
 import styles from "./Footer.module.css";
 
+/** Pages listed under Contact (live ones link, the rest are marked "Soon"). */
+const morePages = plannedPages.filter((p) => ["/media", "/contact", "/store"].includes(p.href));
+
 function Planned({ page }: { page: PlannedPage }) {
   if (page.ready) return <Link href={page.href}>{page.label}</Link>;
   return (
@@ -75,15 +78,13 @@ export default function Footer() {
               </li>
             ))}
           </ul>
-          <h2 className={`${styles.colTitle} ${styles.spaced}`}>Coming pages</h2>
+          <h2 className={`${styles.colTitle} ${styles.spaced}`}>{morePages.some((p) => p.ready) ? "More pages" : "Coming pages"}</h2>
           <ul>
-            {plannedPages
-              .filter((p) => ["/media", "/contact", "/store"].includes(p.href))
-              .map((p) => (
-                <li key={p.href}>
-                  <Planned page={p} />
-                </li>
-              ))}
+            {morePages.map((p) => (
+              <li key={p.href}>
+                <Planned page={p} />
+              </li>
+            ))}
           </ul>
         </div>
       </div>

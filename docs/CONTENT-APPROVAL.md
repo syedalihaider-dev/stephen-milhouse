@@ -274,3 +274,101 @@ The hero introduction; the Deuteronomy note; the map title and text; the four la
 - The header and footer item "The Bigger Picture" (which pointed at the homepage section) is now **"The Big Picture"** and links to `/the-big-picture`. "About Stephen" now links to `/about-stephen` instead of the homepage section. Please approve the new label.
 - The Related links at the foot of The Series and Volume 1 now point to the new pages (data change only; the pages' layout is unchanged).
 - The homepage was not modified: its "Discover Stephen's Story" button still scrolls to the homepage's Stephen section. Say if it should open `/about-stephen` instead.
+
+## 11. Insights & Updates (Phase 4, `/insights` and `/insights/[slug]`)
+
+**No articles were supplied.** The page is live with an honest empty state ("Nothing has been published yet.") and the four departments it will carry (Essays, Research notes, Author updates, Series news), each marked "No entries yet". No article, date, quotation or image has been invented. Category filters appear only when two or more departments have published pieces.
+
+### Needed to publish
+
+- Approved articles from Stephen (or approval to adapt manuscript passages into articles), each with: title, standfirst (one-sentence summary), category, publication date, body text, and sources.
+- Optional: a lead image per article, only if supplied with permission and credit.
+- Decision on who approves and publishes pieces, and whether a CMS should be connected (the code is ready for one: `src/lib/insights.ts`).
+
+### Review drafts (not published)
+
+Three drafts are included **for review only** in `src/data/article-drafts.ts`. They are shown only in a build run with `INSIGHTS_PREVIEW=drafts`; a normal production build does not show them, and draft URLs return the not-found page. Each draft page is marked "Draft preview", carries `noindex`, and is excluded from the sitemap and structured data.
+
+| Draft | Category | Text (exact, from the manuscript) | Site-written, needs approval |
+| --- | --- | --- | --- |
+| Who are "we"? | Essay | Volume 1, Disclosure (first paragraph) and "Who are "we"?" (full paragraph); pulled line "You are Spirit first… then Body and finally Soul" | Standfirst |
+| Let there be light | Research note | Genesis 1:3 (KJV); Volume 2 note on Genesis 1:3 (full paragraph, "pre- existed" shown as "pre-existed"); pulled line "Light will cancel out darkness most every time." | Title, standfirst, and the labelled note "Scripture, interpretation and science" (same science wording as The Big Picture §10) |
+| The heart of man beats in the head | Essay | Volume 6: "The heart of man beats in the head…" paragraph and "Science and spirituality are converging…" paragraph; pulled line "The place where GOD lives in Man." | Standfirst and the labelled note "Faith and science" |
+
+Deliberately left out of the Volume 6 draft: the neighbouring passages on "10% of the brain" (a myth) and the personal remark about probation (sensitive). Please say whether any of these drafts should be published, revised or dropped.
+
+### Site wording (ours, needs review)
+
+Meta description; masthead strapline; the introduction ("The ten volumes took more than thirty-eight years to write…", which relies on the unconfirmed figure in §9); the empty-state wording; the four department descriptions; "Where the writing comes from".
+
+## 12. Media & Interviews (Phase 4, `/media`)
+
+**No media was supplied**: no interviews, podcasts, video appearances, press coverage, outlet names, logos or endorsements. The page shows an empty screen ("None has been added yet.") and the four kinds of media it will carry, each "Nothing listed yet". There are no thumbnails, play buttons or outlet names that could suggest an interview took place. Items appear only when genuine, checked entries are added to `src/data/media.ts`.
+
+### Needed to publish
+
+- Each genuine media item: title, outlet, date, link (checked), type (interview, podcast, video, press), running time where relevant; for video, the YouTube or Vimeo ID; optionally a still supplied with permission.
+- **Press contact** (`contact.press` in `src/data/site.ts`). Until it is set, the page says a contact will be published once confirmed.
+- **Press resources**, listed on the page with their true status, nothing downloadable:
+  - Author photograph: not supplied.
+  - Short biography (from "About the Author" on the cover): awaiting approval.
+  - Volume 1 cover for press use: awaiting approval. The cover is shown on the page as the book's image; it is not offered for download.
+  - Book details (ISBN, publisher, formats, publication date): not supplied.
+  - Review copies: not supplied.
+
+### Content shown (confirmed data only)
+
+- Fact sheet: author; series title; "Ten, from one continuous manuscript"; Volume 1 "Demystifying The Mistery (working title)"; "Genesis 1–9 · King James Version"; availability "Not yet on sale" (from `purchase.status`).
+- "About the book": the first paragraph of the back cover's "About the Book" (already listed in §1).
+
+### Site wording (ours, needs review)
+
+Meta description; "Interviews, podcasts, video appearances and press coverage will be gathered here as they are published."; "None has been added yet."; programme titles and the four descriptions; "Background for interviews and features" and its introduction; the press-contact note; the resource descriptions; "Background reading".
+
+### Navigation changes affecting approved pages
+
+- The header and footer item "Insights" now opens `/insights` instead of scrolling to the homepage notebook. The homepage notebook itself is unchanged and still shows "No entries yet" (it now reads from the same article and media data, so published items will appear there automatically).
+- Footer: the column that listed Media & Interviews, Contact and Store under "Coming pages" is now headed "More pages" because Media & Interviews exists; Contact and Store are still marked "Soon". This is the only change to an approved component in this phase.
+- Media & Interviews is reached from the footer and from related links; it is not in the header menu. Say if it should be.
+
+## 13. Contact (Phase 5, `/contact` and `/api/contact`)
+
+The form works end to end in code. **It cannot deliver mail yet**, because no recipient address or email-service account has been supplied. Until one is configured, the page shows a notice that the form is not yet connected. Any message sent is refused with a clear "not sent" error. Nothing is stored and no success message is shown.
+
+### Needed before the form can deliver mail
+
+1. **A recipient address, confirmed in writing by the client.** The site will not invent one. The two personal addresses in the manuscript are deliberately not used on the site.
+2. **An email-delivery account.** The code uses [Resend](https://resend.com) through its REST API. No package is installed. Another provider can be swapped in by changing `deliver()` in `src/lib/contact/server.ts`.
+3. **A sending address on a domain verified with that provider**, for example `Website <contact@stephenwmilhouse.com>`. The domain's DNS records (SPF/DKIM) must be added as the provider instructs.
+4. **Environment variables on the host**, set only in the server environment, never in `NEXT_PUBLIC_*`:
+
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `RESEND_API_KEY` | Yes | Provider API key (secret) |
+| `CONTACT_RECIPIENT_EMAIL` | Yes | The confirmed address that receives messages |
+| `CONTACT_FROM_EMAIL` | Yes | Sender on the verified domain, `Name <address>` or a bare address |
+| `CONTACT_RATE_SALT` | Recommended | Any random string; salts the hashed network address used for rate limiting |
+| `CONTACT_EMAIL_API_URL` | No | Testing only (points delivery at a mock server). Leave unset in production. |
+
+5. **A real test submission** once these are set. One message must actually arrive at the recipient before launch. **This has not been done:** only a local mock provider was used in testing.
+
+### Decisions for the client
+
+- **Privacy policy.** None exists. The notice under the form says what happens to the data and that "A full privacy policy will be published on this site." When a policy page is ready (`legalPages` in `src/data/navigation.ts`), the form links to it automatically. The privacy notice should be reviewed, ideally by whoever writes the policy.
+- **Header menu.** Contact is reached from the footer and the page's own links. It is not in the header menu. Say if it should be.
+- **Footer contact column** still reads "Contact details coming soon" (approved component, unchanged). It changes only if a public email address is supplied for `contact.email` in `src/data/site.ts`. That address can differ from the private form recipient.
+- **Inquiry types.** Six types, as briefed. The chosen type is shown in the email subject, e.g. `[Website · Speaking Engagements] …`. Say if any should route to a different recipient.
+
+### Site wording (ours, needs review)
+
+Meta description; hero "Write to Stephen" and its introduction; the three "how it works" steps; the side notes for media, speaking and readers; "Dear Stephen," / "From"; field hints and error messages; the privacy notice; the not-connected notice; the success message ("Thank you. Your letter is on its way." and "Your message has been accepted for delivery to Stephen…"); the closing "Begin where the books begin." The seal text ("I Know Where GOD Lives · Stephen W. Milhouse") uses only the series title and author name.
+
+### Technical notes for the developer or host
+
+- **Rate limiting:** 3 messages per visitor per 10 minutes, kept in memory per server instance. On serverless hosting each instance has its own count, so this slows abuse rather than stopping it outright. A shared store such as Redis or Upstash would make it global. Visitors are identified by the first `x-forwarded-for` address. That is reliable on Vercel and behind a trusted proxy, but can be spoofed if the app is exposed directly.
+- **Duplicate protection:** each form submission carries an ID. A repeat of an already-delivered ID returns the original result without sending again, and is also passed to the provider as an idempotency key. The record of delivered IDs is kept in memory for 30 minutes.
+- **No storage:** messages are not written to a database or log. Only the error type is logged on provider failure, never the message or address.
+
+### Flag on an approved page (not changed)
+
+- The About page's browser-tab title reads "About Stephen W. Milhouse · Stephen W. Milhouse" because the site-wide title template repeats the name. The Contact page avoids this ("Contact · Stephen W. Milhouse"). Say if the About title should be shortened to "About Stephen".

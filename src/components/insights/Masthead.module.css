@@ -1,0 +1,143 @@
+.masthead {
+  position: relative;
+  display: grid;
+  padding: calc(var(--header-h) + clamp(1.5rem, 4vw, 3rem)) var(--gutter) clamp(3.5rem, 7vw, 6rem);
+  background: var(--ivory);
+  color: var(--paper-ink);
+  overflow: hidden;
+}
+
+/* ---------- Top line: breadcrumbs and strap ---------- */
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.8rem 2rem;
+  padding-bottom: 1rem;
+}
+
+/* Breadcrumbs are built for dark grounds: retune their colours for paper. */
+.crumbs {
+  --text-muted: rgb(23 21 15 / 0.62);
+  --text-faint: rgb(23 21 15 / 0.4);
+  --hair-gold: rgb(135 102 64 / 0.5);
+}
+
+.crumbs [aria-current] {
+  color: var(--bronze);
+}
+
+.crumbs a:hover,
+.crumbs a:focus-visible {
+  color: var(--bronze);
+}
+
+.strap {
+  font-family: var(--font-label);
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: rgb(23 21 15 / 0.55);
+}
+
+/* ---------- Rules ---------- */
+.rule {
+  display: block;
+  height: 2px;
+  background: var(--paper-ink);
+  transform-origin: left center;
+}
+
+.ruleThin {
+  height: 1px;
+  margin-top: 4px;
+  background: rgb(23 21 15 / 0.5);
+}
+
+/* ---------- Title ---------- */
+.title {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  align-items: end;
+  column-gap: clamp(0.6rem, 2vw, 2rem);
+  padding: clamp(1.6rem, 4vw, 3.4rem) 0 clamp(1.4rem, 3vw, 2.4rem);
+  font-family: var(--font-serif);
+  font-weight: var(--fw-light);
+  font-size: clamp(3.6rem, 1rem + 11vw, 13.5rem);
+  line-height: 0.86;
+  letter-spacing: -0.025em;
+}
+
+.line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.word {
+  display: block;
+}
+
+.lineLast {
+  font-style: italic;
+}
+
+.amp {
+  display: block;
+  font-style: italic;
+  font-size: 1.32em;
+  line-height: 0.7;
+  color: var(--bronze);
+  transform-origin: 50% 70%;
+}
+
+/* ---------- Foot: kicker and introduction ---------- */
+.foot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 1.5rem clamp(2rem, 6vw, 6rem);
+  padding-top: clamp(1.6rem, 3vw, 2.4rem);
+}
+
+.kicker {
+  font-family: var(--font-display);
+  font-size: clamp(0.85rem, 0.8rem + 0.25vw, 1.05rem);
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
+  color: var(--bronze);
+}
+
+.intro {
+  max-width: 46rem;
+  font-family: var(--font-serif);
+  font-size: var(--fs-lede);
+  line-height: 1.38;
+}
+
+/* The opening letter, set as a drop cap. */
+.intro::first-letter {
+  float: left;
+  margin: 0.06em 0.12em 0 0;
+  font-family: var(--font-display);
+  font-size: 3.25em;
+  line-height: 0.8;
+  color: var(--bronze);
+}
+
+@media (max-width: 767.98px) {
+  .title {
+    grid-template-columns: 1fr;
+    row-gap: 0;
+  }
+
+  .amp {
+    margin: -0.05em 0 -0.12em;
+  }
+
+  .foot {
+    grid-template-columns: 1fr;
+  }
+}

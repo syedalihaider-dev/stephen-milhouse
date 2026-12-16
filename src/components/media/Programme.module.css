@@ -1,0 +1,131 @@
+.section {
+  padding: clamp(4rem, 2rem + 6vw, 8rem) var(--gutter) var(--section-pad);
+  background: var(--ink);
+}
+
+.head {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.head :global(.label) {
+  color: var(--gold);
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-light);
+  line-height: var(--lh-heading);
+}
+
+.bands {
+  display: grid;
+}
+
+.band {
+  position: relative;
+  padding: clamp(1.6rem, 3.5vw, 2.8rem) 0;
+}
+
+.band:last-child {
+  border-bottom: 1px solid var(--hair);
+}
+
+.rule {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--hair-gold);
+  transform-origin: left center;
+}
+
+.bandHead {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 11rem;
+  align-items: baseline;
+  gap: 0.8rem clamp(1.5rem, 4vw, 4rem);
+}
+
+.name {
+  font-family: var(--font-serif);
+  font-size: clamp(2.6rem, 1.2rem + 5vw, 6.6rem);
+  font-weight: var(--fw-light);
+  font-style: italic;
+  line-height: 0.95;
+  letter-spacing: -0.015em;
+  color: var(--ivory);
+  transition: color 0.5s ease;
+}
+
+.band:hover .name {
+  color: var(--gold-soft);
+}
+
+.note {
+  max-width: 24rem;
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.status {
+  font-family: var(--font-label);
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-align: right;
+  color: var(--text-faint);
+}
+
+/* ---------- Items (genuine entries only) ---------- */
+.items {
+  display: grid;
+  margin-top: clamp(1.4rem, 3vw, 2.2rem);
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr) minmax(0, 0.6fr);
+  align-items: baseline;
+  gap: 0.4rem 2rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--hair);
+}
+
+.date,
+.outlet {
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+}
+
+.itemLink {
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.6rem);
+  line-height: 1.2;
+  transition: color 0.3s ease;
+}
+
+.itemLink:hover,
+.itemLink:focus-visible {
+  color: var(--gold-soft);
+}
+
+@media (max-width: 767.98px) {
+  .bandHead {
+    grid-template-columns: 1fr;
+  }
+
+  .item {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .status {
+    text-align: left;
+  }
+}

@@ -1,0 +1,217 @@
+.section {
+  position: relative;
+  padding: 0 var(--gutter) clamp(4.5rem, 3rem + 6vw, 9rem);
+  background: var(--ivory);
+  color: var(--paper-ink);
+}
+
+/* ---------- Draft preview banner ---------- */
+.draftBanner {
+  max-width: 62rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  padding: 1rem 1.25rem;
+  border: 1px dashed var(--bronze);
+  font-family: var(--font-label);
+  font-size: var(--fs-small);
+  line-height: 1.55;
+  color: var(--paper-ink);
+  background: rgb(135 102 64 / 0.08);
+}
+
+/* ---------- Empty edition ---------- */
+.empty {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: stretch;
+  padding-top: clamp(1rem, 3vw, 2rem);
+}
+
+.emptyText {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 1.3rem;
+}
+
+.emptyLabel {
+  font-family: var(--font-label);
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--bronze);
+}
+
+.emptyTitle {
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, 1.3rem + 4vw, 5.4rem);
+  font-weight: var(--fw-light);
+  font-style: italic;
+  line-height: 1;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.emptyNote {
+  max-width: 34rem;
+  margin-bottom: 0.6rem;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: rgb(23 21 15 / 0.72);
+}
+
+/* Three ruled, empty columns. */
+.blank {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  min-height: clamp(16rem, 30vw, 26rem);
+}
+
+.blankCol {
+  position: relative;
+  background: repeating-linear-gradient(to bottom, transparent 0 1.9rem, rgb(23 21 15 / 0.07) 1.9rem calc(1.9rem + 1px));
+}
+
+/* ---------- Column rules (shared) ---------- */
+.colRule {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  background: rgb(23 21 15 / 0.22);
+  transform-origin: top center;
+}
+
+/* ---------- Filters ---------- */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 2rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgb(23 21 15 / 0.2);
+}
+
+.filter {
+  position: relative;
+  padding: 0.4rem 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.1rem, 1rem + 0.4vw, 1.4rem);
+  font-style: italic;
+  color: rgb(23 21 15 / 0.55);
+  transition: color 0.3s ease;
+}
+
+.filter::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1.05rem;
+  height: 2px;
+  background: var(--bronze);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s var(--ease-out);
+}
+
+.filter:hover,
+.filter:focus-visible,
+.filter[aria-pressed="true"] {
+  color: var(--paper-ink);
+}
+
+.filter[aria-pressed="true"]::after {
+  transform: scaleX(1);
+}
+
+.filter:focus-visible {
+  outline: 1px solid var(--bronze);
+  outline-offset: 4px;
+}
+
+/* ---------- Lead story ---------- */
+.lead {
+  display: grid;
+  gap: 1rem;
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+  border-bottom: 2px solid var(--paper-ink);
+}
+
+.leadLabel {
+  font-family: var(--font-display);
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
+  color: rgb(23 21 15 / 0.5);
+}
+
+/* ---------- The columns ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  row-gap: clamp(3rem, 6vw, 4.5rem);
+}
+
+.cell {
+  position: relative;
+  padding: 0 clamp(1.2rem, 2.6vw, 2.4rem);
+}
+
+/* The first cell of each row sits on the margin, without a rule. */
+.cell:nth-child(3n + 1) {
+  padding-left: 0;
+}
+
+.cell:nth-child(3n + 1) > .colRule {
+  display: none;
+}
+
+@media (max-width: 991.98px) {
+  .empty {
+    grid-template-columns: 1fr;
+  }
+
+  .blank {
+    min-height: 10rem;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cell:nth-child(3n + 1) {
+    padding-left: clamp(1.2rem, 2.6vw, 2.4rem);
+  }
+
+  .cell:nth-child(3n + 1) > .colRule {
+    display: block;
+  }
+
+  .cell:nth-child(2n + 1) {
+    padding-left: 0;
+  }
+
+  .cell:nth-child(2n + 1) > .colRule {
+    display: none;
+  }
+}
+
+@media (max-width: 599.98px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cell {
+    padding: 2.2rem 0 0;
+    border-top: 1px solid rgb(23 21 15 / 0.2);
+  }
+
+  .cell > .colRule {
+    display: none !important;
+  }
+}

@@ -1,0 +1,279 @@
+.article {
+  --measure: 40rem;
+  position: relative;
+  padding: calc(var(--header-h) + clamp(1.5rem, 4vw, 3rem)) var(--gutter) clamp(5rem, 9vw, 8rem);
+  background: var(--ivory);
+  color: var(--paper-ink);
+}
+
+/* ---------- Head ---------- */
+.head {
+  display: grid;
+  gap: 1.2rem;
+  max-width: 64rem;
+  margin: 0 auto clamp(3rem, 6vw, 5rem);
+}
+
+.crumbs {
+  --text-muted: rgb(23 21 15 / 0.62);
+  --text-faint: rgb(23 21 15 / 0.4);
+  --hair-gold: rgb(135 102 64 / 0.5);
+  margin-bottom: 0.4rem;
+}
+
+.crumbs [aria-current] {
+  color: var(--bronze);
+}
+
+.crumbs a:hover,
+.crumbs a:focus-visible {
+  color: var(--bronze);
+}
+
+.draftBanner {
+  padding: 1rem 1.25rem;
+  border: 1px dashed var(--bronze);
+  font-family: var(--font-label);
+  font-size: var(--fs-small);
+  line-height: 1.55;
+  background: rgb(135 102 64 / 0.08);
+}
+
+.rule {
+  display: block;
+  height: 2px;
+  margin-top: 0.4rem;
+  background: var(--paper-ink);
+}
+
+.ruleThin {
+  height: 1px;
+  margin-top: 0.6rem;
+  background: rgb(23 21 15 / 0.4);
+}
+
+.kicker {
+  margin-top: 0.8rem;
+  font-family: var(--font-label);
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--bronze);
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.8rem, 1.4rem + 5.4vw, 7.2rem);
+  font-weight: var(--fw-light);
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.standfirst {
+  max-width: 44rem;
+  font-family: var(--font-serif);
+  font-size: var(--fs-lede);
+  font-style: italic;
+  line-height: 1.38;
+  color: rgb(23 21 15 / 0.78);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.8rem;
+  margin-top: 0.4rem;
+  font-family: var(--font-label);
+  font-size: var(--fs-small);
+  color: rgb(23 21 15 / 0.6);
+}
+
+.dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* ---------- Lead image (approved images only) ---------- */
+.figure {
+  max-width: 64rem;
+  margin: 0 auto clamp(3rem, 6vw, 5rem);
+}
+
+.figureMedia {
+  position: relative;
+  overflow: hidden;
+  background: var(--ivory-2);
+}
+
+.figureMedia img {
+  object-fit: cover;
+}
+
+.figure figcaption {
+  margin-top: 0.7rem;
+  font-size: var(--fs-micro);
+  letter-spacing: 0.04em;
+  color: rgb(23 21 15 / 0.55);
+}
+
+/* ---------- Body ---------- */
+.body {
+  display: flow-root;
+  max-width: var(--measure);
+  margin: 0 auto;
+}
+
+.body > * + * {
+  margin-top: 1.6rem;
+}
+
+.p {
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 1.1rem + 0.35vw, 1.42rem);
+  line-height: 1.62;
+  hanging-punctuation: first;
+}
+
+.opening::first-letter {
+  float: left;
+  margin: 0.08em 0.12em 0 0;
+  font-family: var(--font-display);
+  font-size: 3.6em;
+  line-height: 0.78;
+  color: var(--bronze);
+}
+
+.h2 {
+  margin-top: 1.4rem;
+  font-family: var(--font-display);
+  font-size: clamp(0.95rem, 0.85rem + 0.35vw, 1.2rem);
+  font-weight: var(--fw-regular);
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
+  color: var(--bronze);
+}
+
+.pull {
+  margin: 2.4rem 0;
+  padding: 1.4rem 0;
+  border-top: 1px solid var(--bronze);
+  border-bottom: 1px solid var(--bronze);
+  font-family: var(--font-serif);
+  font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.6rem);
+  font-style: italic;
+  line-height: 1.15;
+  color: var(--bronze);
+  text-wrap: balance;
+}
+
+/*
+ * On wide screens the column sits on the left of the head’s measure and
+ * pulled lines hang into the margin on the right.
+ */
+@media (min-width: 1200px) {
+  .body,
+  .foot {
+    max-width: 64rem;
+    padding-right: 24rem;
+  }
+
+  .pull {
+    float: right;
+    clear: right;
+    width: 19rem;
+    margin: 0.3rem -24rem 1rem 0;
+    padding: 1.1rem 0;
+    font-size: 1.75rem;
+  }
+}
+
+.scripture {
+  display: grid;
+  justify-items: center;
+  gap: 0.8rem;
+  margin: 1rem 0;
+  text-align: center;
+}
+
+.scripture blockquote {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.3rem);
+  font-style: italic;
+  line-height: 1.25;
+}
+
+.scripture figcaption {
+  font-family: var(--font-label);
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--bronze);
+}
+
+/* Site-written context: boxed, in sans, never mistaken for the author's words. */
+.note {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0.8rem 0;
+  padding: 1.3rem 1.4rem;
+  border-left: 2px solid var(--bronze);
+  background: rgb(23 21 15 / 0.045);
+  font-size: var(--fs-small);
+  line-height: 1.65;
+  color: rgb(23 21 15 / 0.78);
+}
+
+.noteLabel {
+  font-family: var(--font-label);
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--bronze);
+}
+
+/* ---------- Foot ---------- */
+.foot {
+  display: grid;
+  gap: 0.8rem;
+  max-width: var(--measure);
+  margin: clamp(3rem, 6vw, 4.5rem) auto 0;
+  padding-top: 1.4rem;
+  border-top: 2px solid var(--paper-ink);
+}
+
+.footLabel {
+  font-family: var(--font-label);
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: rgb(23 21 15 / 0.55);
+}
+
+.sources {
+  display: grid;
+  gap: 0.3rem;
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-style: italic;
+}
+
+.siteWritten {
+  font-size: var(--fs-small);
+  color: rgb(23 21 15 / 0.6);
+}
+
+/* Wide screens: the foot shares the body's left-hand column (declared last to follow .foot). */
+@media (min-width: 1200px) {
+  .foot {
+    max-width: 64rem;
+    padding-right: 24rem;
+  }
+}

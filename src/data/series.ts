@@ -44,4 +44,6 @@ export const related = {
   volumeOne: { label: "Volume 1", href: "/the-series/volume-1", note: "Demystifying The Mistery" },
   stephen: { label: "About Stephen", href: "/about-stephen", note: "The author’s story" },
   bigPicture: { label: "The Big Picture", href: "/the-big-picture", note: "The ideas behind the books" },
+  insights: { label: "Insights & Updates", href: "/insights", note: "Essays, notes and news" },
+  media: { label: "Media & Interviews", href: "/media", note: "Interviews and press" },
 };

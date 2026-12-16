@@ -1,0 +1,66 @@
+.section {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(2.5rem, 6vw, 6rem);
+  padding: var(--section-pad) var(--gutter);
+  background:
+    radial-gradient(ellipse 50% 70% at 22% 55%, rgb(42 21 64 / 0.55), transparent 70%),
+    var(--night);
+  border-top: 1px solid var(--hair);
+}
+
+.book {
+  display: grid;
+  place-items: center;
+}
+
+.book > .object {
+  --book-h: clamp(16rem, 12rem + 12vw, 26rem);
+  --ry: -24deg;
+  --rx: 4deg;
+}
+
+.text {
+  display: grid;
+  justify-items: start;
+  gap: 1.2rem;
+  max-width: 40rem;
+}
+
+.label {
+  color: var(--gold);
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-light);
+  font-style: italic;
+  line-height: var(--lh-display);
+  text-wrap: balance;
+}
+
+.lede {
+  font-family: var(--font-serif);
+  font-size: var(--fs-lede);
+  line-height: 1.38;
+  color: var(--text-muted);
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 0.8rem;
+}
+
+@media (max-width: 767.98px) {
+  .section {
+    grid-template-columns: 1fr;
+  }
+
+  .book > .object {
+    --book-h: 15rem;
+  }
+}

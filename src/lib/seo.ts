@@ -20,16 +20,23 @@ export function pageMetadata({
   description,
   path,
   type = "website",
+  noindex = false,
+  article,
 }: {
   title: string;
   description: string;
   path: string;
-  type?: "website" | "book" | "profile";
+  type?: "website" | "book" | "profile" | "article";
+  /** Keep out of search engines (e.g. draft previews). */
+  noindex?: boolean;
+  /** Open Graph article fields. */
+  article?: { publishedTime?: string; modifiedTime?: string; section?: string };
 }): Metadata {
   return {
     title,
     description,
     alternates: { canonical: path },
+    ...(noindex ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       type,
       url: path,
@@ -40,6 +47,7 @@ export function pageMetadata({
       images: [shareImage],
       ...(type === "book" ? { authors: [site.author] } : {}),
       ...(type === "profile" ? { firstName: "Stephen", lastName: "Milhouse" } : {}),
+      ...(type === "article" ? { authors: [site.author], ...article } : {}),
     },
     twitter: {
       card: "summary_large_image",

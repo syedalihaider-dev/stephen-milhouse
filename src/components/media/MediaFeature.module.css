@@ -1,0 +1,108 @@
+.feature,
+.player {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.feature {
+  display: grid;
+  align-content: end;
+  padding: clamp(1.4rem, 4vw, 3.5rem);
+  text-align: left;
+  color: var(--ivory);
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.still {
+  object-fit: cover;
+  opacity: 0.72;
+  transition: opacity 0.6s ease, transform 1.4s var(--ease-out);
+}
+
+.feature:hover .still {
+  opacity: 0.85;
+  transform: scale(1.02);
+}
+
+/* Shade under the words so they read on any still. */
+.feature::after {
+  content: "";
+  position: absolute;
+  inset: 40% 0 0;
+  background: linear-gradient(to top, rgb(5 6 8 / 0.85), transparent);
+  pointer-events: none;
+}
+
+.details {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 0.7rem;
+  max-width: 48rem;
+}
+
+.kind {
+  font-family: var(--font-label);
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 1rem + 3vw, 4rem);
+  font-weight: var(--fw-light);
+  line-height: 1.02;
+}
+
+.meta {
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+}
+
+.play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  width: clamp(4rem, 8vw, 6rem);
+  aspect-ratio: 1;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: background-color 0.4s ease;
+}
+
+.play::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 54%;
+  border-style: solid;
+  border-width: 0.6rem 0 0.6rem 1rem;
+  border-color: transparent transparent transparent var(--gold-soft);
+  transform: translate(-50%, -50%);
+}
+
+.feature:hover .play,
+.feature:focus-visible .play {
+  background: rgb(184 149 90 / 0.18);
+}
+
+.feature:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: -6px;
+}
+
+/* Narrow screens: lift the play button clear of the title. */
+@media (max-width: 767.98px) {
+  .play {
+    top: 32%;
+  }
+}

@@ -1,0 +1,211 @@
+.section {
+  position: relative;
+  padding: calc(var(--header-h) + clamp(1.5rem, 4vw, 3rem)) var(--gutter) clamp(5rem, 9vw, 9rem);
+  background: var(--ink);
+  overflow: hidden;
+}
+
+/* ---------- Title row ---------- */
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  grid-template-areas:
+    "crumbs crumbs"
+    "title side";
+  align-items: end;
+  gap: clamp(1.5rem, 3vw, 2.5rem) clamp(2rem, 6vw, 6rem);
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.head > nav {
+  grid-area: crumbs;
+}
+
+.title {
+  grid-area: title;
+  display: grid;
+}
+
+.line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.word {
+  display: block;
+}
+
+.title .line:first-child {
+  font-family: var(--font-display);
+  font-size: clamp(3.6rem, 1rem + 10vw, 11.5rem);
+  font-weight: var(--fw-regular);
+  line-height: 0.9;
+  letter-spacing: 0.04em;
+}
+
+.lineSub {
+  margin-top: -0.1em;
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 0.9rem + 4.4vw, 5.6rem);
+  font-weight: var(--fw-light);
+  font-style: italic;
+  line-height: 1;
+  color: var(--gold-soft);
+}
+
+.side {
+  grid-area: side;
+  max-width: 28rem;
+  padding-bottom: 0.8rem;
+  font-family: var(--font-serif);
+  font-size: var(--fs-lede);
+  line-height: 1.38;
+  color: var(--text-muted);
+}
+
+/* ---------- The screen ---------- */
+.stage {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  padding-top: clamp(2rem, 5vw, 4rem);
+}
+
+/*
+ * One beam of light from a projector above the screen. The blur sits on the
+ * wrapper so it softens the clipped edges of the cone inside it.
+ */
+.beam {
+  position: absolute;
+  top: -55%;
+  left: 50%;
+  width: 120%;
+  height: 150%;
+  transform: translateX(-50%);
+  filter: blur(28px);
+  pointer-events: none;
+}
+
+.beam::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgb(226 194 127 / 0), rgb(226 194 127 / 0.1) 30%, rgb(226 194 127 / 0.05) 62%, transparent 85%);
+  clip-path: polygon(49% 0, 51% 0, 86% 100%, 14% 100%);
+}
+
+.frame {
+  position: relative;
+  width: min(100%, 78rem);
+  aspect-ratio: 16 / 9;
+  display: grid;
+  border: 1px solid var(--hair-gold);
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 42%, rgb(22 33 61 / 0.75), transparent 75%),
+    var(--night);
+  box-shadow: 0 50px 120px -40px rgb(0 0 0 / 0.9);
+}
+
+/* Gate marks at the corners, like a projection frame. */
+.corner {
+  position: absolute;
+  width: clamp(1.2rem, 2.4vw, 2rem);
+  height: clamp(1.2rem, 2.4vw, 2rem);
+  border-color: var(--gold);
+  border-style: solid;
+  border-width: 0;
+}
+
+.tl {
+  top: -1px;
+  left: -1px;
+  border-top-width: 2px;
+  border-left-width: 2px;
+  transform-origin: top left;
+}
+
+.tr {
+  top: -1px;
+  right: -1px;
+  border-top-width: 2px;
+  border-right-width: 2px;
+  transform-origin: top right;
+}
+
+.bl {
+  bottom: -1px;
+  left: -1px;
+  border-bottom-width: 2px;
+  border-left-width: 2px;
+  transform-origin: bottom left;
+}
+
+.br {
+  right: -1px;
+  bottom: -1px;
+  border-right-width: 2px;
+  border-bottom-width: 2px;
+  transform-origin: bottom right;
+}
+
+/* ---------- Empty screen ---------- */
+.inside {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1.1rem;
+  padding: clamp(2rem, 5vw, 4rem);
+  text-align: center;
+}
+
+.label {
+  font-family: var(--font-label);
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.status {
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 1rem + 3.4vw, 4.4rem);
+  font-weight: var(--fw-light);
+  font-style: italic;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.statusLink {
+  margin-top: 0.4rem;
+  padding-bottom: 0.2rem;
+  border-bottom: 1px solid var(--hair-gold);
+  font-family: var(--font-label);
+  font-size: var(--fs-small);
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.statusLink:hover,
+.statusLink:focus-visible {
+  color: var(--gold-soft);
+  border-color: var(--gold);
+}
+
+@media (max-width: 767.98px) {
+  .head {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "crumbs"
+      "title"
+      "side";
+  }
+
+  /* Too narrow for a 16:9 screen with words in it: let it grow. */
+  .frame {
+    aspect-ratio: auto;
+    min-height: 22rem;
+  }
+}
