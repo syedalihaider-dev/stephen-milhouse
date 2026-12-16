@@ -1,0 +1,40 @@
+.section {
+  padding: clamp(6rem, 3rem + 10vw, 12rem) var(--gutter);
+  background: var(--ivory);
+  color: var(--paper-ink);
+}
+
+.figure {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  max-width: 62rem;
+  margin: 0 auto;
+  text-align: center;
+  justify-items: center;
+}
+
+.label {
+  color: var(--bronze);
+}
+
+.quote {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 1.2rem + 3.2vw, 4.4rem);
+  font-weight: var(--fw-light);
+  line-height: 1.1;
+}
+
+/* A gilt rule above the citation. */
+.cite {
+  display: grid;
+  justify-items: center;
+  gap: 1.2rem;
+  color: rgb(23 21 15 / 0.6);
+}
+
+.cite::before {
+  content: "";
+  width: 3rem;
+  height: 1px;
+  background: var(--gold);
+}

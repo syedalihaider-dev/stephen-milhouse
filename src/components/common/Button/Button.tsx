@@ -1,4 +1,5 @@
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
+import Link from "next/link";
 import styles from "./Button.module.css";
 
 type Variant = "primary" | "outline" | "text";
@@ -25,6 +26,14 @@ export default function Button(props: AsLink | AsButton) {
   if (props.href !== undefined) {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const { variant: _v, tone: _t, children: _c, className: _cn, ...rest } = props as AsLink;
+    // Internal pages navigate client-side; hashes and external URLs stay plain links.
+    if (rest.href.startsWith("/") && !rest.href.startsWith("//")) {
+      return (
+        <Link {...rest} href={rest.href} className={cls}>
+          {inner}
+        </Link>
+      );
+    }
     return (
       <a {...rest} className={cls}>
         {inner}

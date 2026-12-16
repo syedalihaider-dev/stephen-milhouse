@@ -1,0 +1,131 @@
+.section {
+  position: relative;
+  overflow: clip;
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4rem);
+  padding: var(--section-pad) var(--gutter);
+  /* The cover's royal purple, falling to night at the edges. */
+  background:
+    radial-gradient(55% 55% at 30% 50%, rgb(90 47 134 / 0.55), transparent 70%),
+    radial-gradient(50% 50% at 85% 30%, rgb(59 29 90 / 0.5), transparent 70%),
+    linear-gradient(180deg, var(--night) 0%, var(--plum) 20%, var(--plum) 80%, var(--ink) 100%);
+}
+
+/* ---------- The book ---------- */
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: clamp(22rem, 70vw, 30rem);
+}
+
+.halo {
+  position: absolute;
+  inset: 4% 6% 10%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(242 210 140 / 0.45), rgb(226 194 127 / 0.16) 45%, rgb(122 64 170 / 0.2) 70%, transparent 100%);
+  filter: blur(8px);
+}
+
+.book {
+  --book-h: clamp(17rem, 58vw, 24rem);
+  --ry: -24deg;
+  --rx: 3deg;
+  position: relative;
+  z-index: 1;
+}
+
+.plinth {
+  position: absolute;
+  left: 20%;
+  right: 20%;
+  bottom: 2%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(226 194 127 / 0.55), transparent);
+}
+
+/* ---------- Text ---------- */
+.text {
+  display: grid;
+  gap: 1.3rem;
+  align-content: center;
+  justify-items: start;
+}
+
+.text :global(.label) {
+  color: var(--gilt);
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-light);
+  line-height: var(--lh-display);
+}
+
+.title em {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 0.48em;
+  color: var(--gilt);
+}
+
+.subtitle {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 28rem;
+  font-size: var(--fs-small);
+  color: rgb(239 232 218 / 0.75);
+}
+
+.tag {
+  justify-self: start;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--hair-gold);
+  font-family: var(--font-label);
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gilt);
+}
+
+.desc {
+  display: grid;
+  gap: 0.8rem;
+  max-width: 34rem;
+  padding-left: 1.2rem;
+  border-left: 1px solid var(--hair-gold);
+}
+
+.desc p {
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 1rem + 0.5vw, 1.4rem);
+  line-height: 1.45;
+}
+
+.desc footer {
+  color: rgb(239 232 218 / 0.55);
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.6rem;
+  margin-top: 0.6rem;
+}
+
+@media (min-width: 992px) {
+  .section {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .stage {
+    min-height: 40rem;
+  }
+
+  .book {
+    --book-h: clamp(24rem, 32vw, 32rem);
+  }
+}

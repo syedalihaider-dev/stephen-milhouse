@@ -1,0 +1,238 @@
+.section {
+  position: relative;
+  padding: var(--section-pad) 0 clamp(5rem, 10vw, 9rem);
+  background: var(--charcoal);
+  border-top: 1px solid var(--hair);
+}
+
+.head {
+  display: grid;
+  gap: 1.1rem;
+  max-width: 50rem;
+  padding: 0 var(--gutter);
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.label {
+  color: var(--gold);
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-light);
+  line-height: var(--lh-display);
+}
+
+.lede {
+  max-width: 36rem;
+  color: var(--text-muted);
+}
+
+/* ---------- The line of stations (static: a ruled list) ---------- */
+.travel {
+  padding: 0;
+}
+
+.stage {
+  position: relative;
+}
+
+.rail {
+  display: none;
+}
+
+.track {
+  position: relative;
+  margin: 0 var(--gutter);
+  display: grid;
+  gap: clamp(2.6rem, 6vw, 3.4rem);
+  padding-left: 1.8rem;
+  border-left: 1px solid var(--hair-gold);
+}
+
+.station {
+  position: relative;
+  display: grid;
+  gap: 0.7rem;
+  align-content: start;
+  max-width: 34rem;
+}
+
+.dot {
+  position: absolute;
+  left: calc(-1.8rem - 4px);
+  top: 0.7rem;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 4px var(--charcoal);
+}
+
+.when {
+  font-family: var(--font-serif);
+  font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.7rem);
+  font-style: italic;
+  font-weight: var(--fw-light);
+  line-height: 1;
+  color: var(--gold-soft);
+}
+
+.stationTitle {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 1.3rem + 1vw, 2.2rem);
+  font-weight: var(--fw-regular);
+  line-height: 1.1;
+}
+
+.summary {
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.extract {
+  padding-left: 1rem;
+  border-left: 1px solid var(--hair-gold);
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 1rem + 0.45vw, 1.4rem);
+  font-style: italic;
+  line-height: 1.35;
+}
+
+.cite {
+  color: var(--text-faint);
+}
+
+/* ---------- The sides of society (from the cover) ---------- */
+.sides {
+  display: grid;
+  gap: 1rem;
+  max-width: 64rem;
+  margin-top: clamp(4rem, 9vw, 7rem);
+  padding: clamp(2rem, 4vw, 3rem) var(--gutter) 0;
+  border-top: 1px solid var(--hair);
+  margin-inline: var(--gutter);
+  padding-inline: 0;
+}
+
+.sidesLead {
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+}
+
+.sidesList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.6rem);
+  font-weight: var(--fw-light);
+  line-height: 1.2;
+}
+
+.sidesList li {
+  display: inline-flex;
+  align-items: center;
+}
+
+.sidesList li:nth-child(even) {
+  font-style: italic;
+  color: var(--gold-soft);
+}
+
+.sidesList {
+  column-gap: 0.7em;
+}
+
+.sidesSource {
+  color: var(--text-faint);
+}
+
+/* ---------- Desktop ---------- */
+@media (min-width: 992px) {
+  /* Without motion: the stations sit in two rows of four. */
+  .track {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: clamp(2rem, 3vw, 3rem);
+    row-gap: 4rem;
+    padding-left: 0;
+    padding-top: 2.2rem;
+    border-left: 0;
+    border-top: 1px solid var(--hair-gold);
+  }
+
+  .dot {
+    left: 0;
+    top: calc(-2.2rem - 4px);
+    box-shadow: 0 0 0 5px var(--charcoal);
+  }
+
+  /* With motion: one long line, travelled sideways while the stage holds. */
+  :global(html[data-motion="on"]) .travel {
+    height: 380svh;
+    padding: 0;
+  }
+
+  :global(html[data-motion="on"]) .stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    display: grid;
+    align-content: center;
+    overflow: clip;
+    padding-top: var(--header-h);
+  }
+
+  :global(html[data-motion="on"]) .head {
+    margin-bottom: clamp(2.5rem, 7vh, 4.5rem);
+  }
+
+  :global(html[data-motion="on"]) .title {
+    font-size: clamp(2.6rem, 1.5rem + 3vw, 4.6rem);
+  }
+
+  :global(html[data-motion="on"]) .rail {
+    display: block;
+    position: absolute;
+    left: var(--gutter);
+    right: var(--gutter);
+    bottom: clamp(2.5rem, 6vh, 4rem);
+    height: 1px;
+    background: var(--hair);
+  }
+
+  :global(html[data-motion="on"]) .railFill {
+    display: block;
+    height: 100%;
+    background: var(--gold);
+    transform-origin: 0 50%;
+  }
+
+  :global(html[data-motion="on"]) .track {
+    display: flex;
+    gap: clamp(4rem, 6vw, 7rem);
+    width: max-content;
+    margin: 0 var(--gutter);
+    padding-right: clamp(4rem, 10vw, 10rem);
+    will-change: transform;
+  }
+
+  :global(html[data-motion="on"]) .station {
+    width: clamp(19rem, 24vw, 24rem);
+    opacity: 0.32;
+    transition: opacity 0.6s var(--ease-out);
+  }
+
+  :global(html[data-motion="on"]) .station[data-lit] {
+    opacity: 1;
+  }
+}
+
+@media (min-width: 992px) {
+  /* The stage carries its own spacing once it holds. */
+  :global(html[data-motion="on"]) .section {
+    padding-top: 0;
+  }
+}

@@ -1,7 +1,8 @@
 /**
  * The ten-volume collection. Volumes are activated through data: give a volume
  * a `title`, `assets` and a `status` of "available" and every section that
- * lists books (collection shelf, footer, future /series pages) picks it up.
+ * lists books (collection shelf, footer, /the-series) picks it up. Set `pageReady`
+ * when a volume gets its own page under /the-series.
  *
  * Verified facts only. Manuscript page ranges come from the supplied file names
  * (content-source/manuscripts). Nothing here implies publication, release dates
@@ -85,8 +86,8 @@ export const books: Book[] = PAGES.map((pages, i) => {
     roman: ROMAN[i],
     slug: `volume-${number}`,
     manuscriptPages: pages,
-    href: `/series/volume-${number}`,
-    pageReady: false,
+    href: `/the-series/volume-${number}`,
+    pageReady: number === 1,
   };
   if (number === 1) {
     return {

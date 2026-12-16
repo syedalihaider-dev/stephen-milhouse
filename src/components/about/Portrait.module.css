@@ -1,0 +1,200 @@
+.hero {
+  position: relative;
+  overflow: clip;
+  display: grid;
+  gap: clamp(3.5rem, 8vw, 5rem);
+  padding: calc(var(--header-h) + clamp(2rem, 5vw, 4rem)) var(--gutter) clamp(5rem, 10vw, 8rem);
+  background:
+    radial-gradient(70% 60% at 50% -10%, var(--night-3), transparent 62%),
+    linear-gradient(180deg, var(--night) 0%, var(--ink) 92%);
+}
+
+/* ---------- Text ---------- */
+.text {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 1.3rem;
+  align-content: start;
+}
+
+.label {
+  margin-top: clamp(1.5rem, 4vw, 3rem);
+  color: var(--gold);
+}
+
+.name {
+  display: grid;
+  font-family: var(--font-serif);
+  font-size: clamp(3.4rem, 1.5rem + 7vw, 9rem);
+  font-weight: var(--fw-light);
+  line-height: 0.9;
+  letter-spacing: -0.015em;
+}
+
+.nameMask {
+  display: block;
+  overflow: clip;
+  overflow-clip-margin: 0.1em;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.nameLine {
+  display: block;
+  will-change: transform;
+}
+
+/* The surname steps out of line, as type does across the site. */
+.nameLast {
+  padding-left: 0.6em;
+  font-style: italic;
+  color: var(--gold-soft);
+}
+
+.facts {
+  display: grid;
+  gap: 0.45rem;
+  margin-top: 0.6rem;
+  font-size: var(--fs-small);
+  color: var(--text);
+}
+
+.facts li {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.facts li::before {
+  content: "";
+  flex: none;
+  width: 1.4rem;
+  height: 1px;
+  background: var(--hair-gold);
+}
+
+.factsSource {
+  color: var(--text-faint);
+}
+
+.lede {
+  max-width: 30rem;
+  margin-top: 0.8rem;
+  font-family: var(--font-serif);
+  font-size: var(--fs-lede);
+  font-style: italic;
+  line-height: var(--lh-quote);
+  color: var(--text-muted);
+}
+
+/* ---------- The frame on the wall ---------- */
+.frameWrap {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  padding-top: clamp(2rem, 6vw, 4rem);
+}
+
+/* One gallery light from above: a soft cone, not a gradient wash. */
+.light {
+  position: absolute;
+  top: -30%;
+  left: 50%;
+  width: min(54rem, 140%);
+  height: 130%;
+  transform: translateX(-50%);
+  transform-origin: 50% 0;
+  pointer-events: none;
+  background:
+    radial-gradient(38% 30% at 50% 58%, rgb(226 194 127 / 0.13), transparent 70%),
+    conic-gradient(from 180deg at 50% 0%, transparent 162deg, rgb(239 232 218 / 0.06) 172deg, rgb(239 232 218 / 0.085) 180deg, rgb(239 232 218 / 0.06) 188deg, transparent 198deg);
+  filter: blur(6px);
+}
+
+.frame {
+  --fw: min(78vw, 25rem, calc((100svh - var(--header-h) - 8rem) * 0.6667));
+  position: relative;
+  width: var(--fw);
+  aspect-ratio: 2 / 3;
+  display: grid;
+  align-content: center;
+  padding: 16% 13%;
+  color: var(--gold);
+  background: linear-gradient(180deg, rgb(12 20 38 / 0.55), rgb(5 6 8 / 0.35));
+  box-shadow: 0 2.5rem 5rem -2rem rgb(0 0 0 / 0.7);
+}
+
+.frameSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.self {
+  position: relative;
+  font-family: var(--font-serif);
+  font-size: calc(var(--fw) * 0.074);
+  font-weight: var(--fw-light);
+  line-height: 1.28;
+  color: var(--ivory);
+}
+
+.selfLine {
+  display: block;
+}
+
+.selfLine:first-child {
+  margin-bottom: 0.7em;
+  font-size: 0.62em;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.selfLine:last-child {
+  margin-top: 0.5em;
+  font-style: italic;
+  color: var(--gold-soft);
+}
+
+/* The museum label below the frame. */
+.plaque {
+  position: absolute;
+  top: calc(100% + 1.4rem);
+  left: 0;
+  right: 0;
+  display: grid;
+  gap: 0.35rem;
+  justify-items: center;
+  text-align: center;
+  color: var(--text-faint);
+}
+
+.plaqueTitle {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--text-muted);
+}
+
+@media (min-width: 992px) {
+  .hero {
+    min-height: 100svh;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    align-items: center;
+    padding-bottom: clamp(6rem, 8vw, 8rem);
+  }
+
+  .label {
+    margin-top: 3.5rem;
+  }
+
+  .frameWrap {
+    padding-top: 0;
+  }
+
+  .frame {
+    --fw: min(25vw, 24rem, calc((100svh - var(--header-h) - 9rem) * 0.6667));
+  }
+}

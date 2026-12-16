@@ -1,0 +1,362 @@
+.section {
+  position: relative;
+  padding: var(--section-pad) 0 clamp(5rem, 10vw, 8rem);
+  background:
+    radial-gradient(80% 50% at 50% 0%, rgb(22 33 61 / 0.7), transparent 70%),
+    var(--night);
+}
+
+.head {
+  display: grid;
+  gap: 1.1rem;
+  max-width: 50rem;
+}
+
+.label {
+  color: var(--gold);
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-light);
+  line-height: var(--lh-display);
+}
+
+.lede {
+  max-width: 38rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Static layout ---------- */
+.travel {
+  padding: 0 var(--gutter);
+}
+
+.stage {
+  display: grid;
+  gap: clamp(3rem, 6vw, 4rem);
+}
+
+.readout {
+  display: grid;
+  gap: clamp(3rem, 6vw, 4rem);
+}
+
+.chapters {
+  display: grid;
+  gap: 2.4rem;
+}
+
+.chapter {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "num opening"
+    "num verses";
+  column-gap: 1.4rem;
+  row-gap: 0.6rem;
+  align-items: start;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--hair);
+}
+
+.chapterNum {
+  grid-area: num;
+  display: grid;
+  justify-items: start;
+  color: var(--text-faint);
+}
+
+.numeral {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 2rem + 2.4vw, 4rem);
+  line-height: 1;
+  color: var(--gold-soft);
+}
+
+.opening {
+  grid-area: opening;
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 1rem + 0.8vw, 1.7rem);
+  font-style: italic;
+  font-weight: var(--fw-light);
+  line-height: 1.3;
+}
+
+.verses {
+  grid-area: verses;
+  color: var(--text-faint);
+}
+
+.vols {
+  display: grid;
+  gap: 0.7rem 2rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--hair-gold);
+}
+
+.vol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 1rem;
+}
+
+.volNum {
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.volRange {
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+}
+
+/* ---------- The band ---------- */
+.band {
+  position: relative;
+  margin-top: 2.2rem;
+}
+
+.segs {
+  display: flex;
+  gap: 3px;
+  height: clamp(2.6rem, 5vw, 3.4rem);
+}
+
+.seg {
+  position: relative;
+  flex-basis: 0;
+  min-width: 0;
+  background: linear-gradient(180deg, rgb(239 232 218 / 0.08), rgb(239 232 218 / 0.03));
+  border-top: 1px solid var(--hair);
+  transition: background-color 0.5s var(--ease-out);
+}
+
+.seg[data-active] {
+  background-color: rgb(184 149 90 / 0.18);
+  border-top-color: var(--gold);
+}
+
+.segNum {
+  position: absolute;
+  left: 0.5rem;
+  bottom: 0.4rem;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  color: var(--text-faint);
+}
+
+.marker {
+  position: absolute;
+  top: -0.4rem;
+  bottom: 0;
+  width: 1px;
+  background: var(--gold);
+}
+
+.marker[data-passed] {
+  box-shadow: 0 0 0.6rem rgb(226 194 127 / 0.7);
+}
+
+.markerLabel {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  transform: translateX(-50%);
+  padding-bottom: 0.25rem;
+  font-family: var(--font-display);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  color: var(--gold-soft);
+}
+
+/* Volumes I and II mark neighbouring verses: lift II so the numerals do not collide. */
+.marker:nth-of-type(2) .markerLabel {
+  padding-bottom: 1.1rem;
+}
+
+.readHead {
+  display: none;
+}
+
+/* ---------- Between the verses ---------- */
+.between {
+  display: grid;
+  gap: 1.2rem;
+  margin: clamp(4rem, 8vw, 6rem) var(--gutter) 0;
+  padding-top: 1.8rem;
+  border-top: 1px solid var(--hair);
+}
+
+.betweenTitle {
+  color: var(--gold);
+}
+
+.betweenList {
+  display: grid;
+  gap: 1rem 3rem;
+}
+
+.betweenList li {
+  display: grid;
+  gap: 0.35rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 1rem + 0.5vw, 1.45rem);
+  line-height: 1.3;
+}
+
+.note {
+  max-width: 40rem;
+  font-size: var(--fs-small);
+  color: var(--text-faint);
+}
+
+@media (min-width: 768px) {
+  .chapters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 3vw, 3rem);
+  }
+
+  .chapter {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "num" "opening" "verses";
+  }
+
+  .vols {
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  }
+
+  .betweenList {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* ---------- With motion: a held stage and a travelling reading head ---------- */
+  :global(html[data-motion="on"]) .travel {
+    height: 360svh;
+  }
+
+  :global(html[data-motion="on"]) .stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    align-content: center;
+    gap: clamp(2.5rem, 7vh, 4.5rem);
+    padding-top: var(--header-h);
+  }
+
+  :global(html[data-motion="on"]) .head {
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: clamp(2rem, 5vw, 5rem);
+    align-items: end;
+    max-width: none;
+  }
+
+  :global(html[data-motion="on"]) .label {
+    grid-column: 1 / -1;
+  }
+
+  :global(html[data-motion="on"]) .title {
+    font-size: clamp(2.2rem, 1.4rem + 2.2vw, 3.6rem);
+  }
+
+  :global(html[data-motion="on"]) .lede {
+    font-size: var(--fs-small);
+    max-width: 30rem;
+  }
+
+  :global(html[data-motion="on"]) .readout {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+    align-items: end;
+    column-gap: clamp(2rem, 5vw, 5rem);
+  }
+
+  /* The nine chapters share one place; only the one under the head shows. */
+  :global(html[data-motion="on"]) .chapters,
+  :global(html[data-motion="on"]) .vols {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "stack";
+    gap: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  :global(html[data-motion="on"]) .chapter,
+  :global(html[data-motion="on"]) .vol {
+    grid-area: stack;
+    opacity: 0;
+    transform: translateY(0.8rem);
+    transition:
+      opacity 0.55s var(--ease-out),
+      transform 0.7s var(--ease-out);
+  }
+
+  :global(html[data-motion="on"]) .chapter {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "num opening"
+      "num verses";
+    column-gap: clamp(1.5rem, 3vw, 3rem);
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  :global(html[data-motion="on"]) .numeral {
+    font-size: clamp(5rem, 3rem + 7vw, 10rem);
+    line-height: 0.85;
+  }
+
+  :global(html[data-motion="on"]) .opening {
+    font-size: clamp(1.6rem, 1.1rem + 1.6vw, 2.8rem);
+    max-width: 30ch;
+  }
+
+  :global(html[data-motion="on"]) .vol {
+    display: grid;
+    gap: 0.5rem;
+    justify-items: start;
+    padding-left: 1.2rem;
+    border-left: 1px solid var(--gold);
+  }
+
+  :global(html[data-motion="on"]) .vol .volNum {
+    font-size: clamp(1rem, 0.8rem + 0.6vw, 1.35rem);
+  }
+
+  :global(html[data-motion="on"]) .chapter[data-active],
+  :global(html[data-motion="on"]) .vol[data-active] {
+    opacity: 1;
+    transform: none;
+  }
+
+  :global(html[data-motion="on"]) .readHead {
+    display: block;
+    position: absolute;
+    top: -1.6rem;
+    bottom: -0.8rem;
+    left: 0;
+    width: 2px;
+    margin-left: -1px;
+    background: var(--ivory);
+    box-shadow: 0 0 1rem rgb(239 232 218 / 0.6);
+  }
+}
+
+/* On small phones the numerals would collide; the volume list above carries them. */
+@media (max-width: 599.98px) {
+  .markerLabel {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) {
+  /* The stage carries its own spacing once it holds. */
+  :global(html[data-motion="on"]) .section {
+    padding-top: 0;
+  }
+}

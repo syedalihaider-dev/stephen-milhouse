@@ -1,0 +1,118 @@
+.hero {
+  position: relative;
+  overflow: clip;
+  display: grid;
+  gap: clamp(3rem, 6vw, 5rem);
+  padding: calc(var(--header-h) + clamp(2rem, 5vw, 4rem)) var(--gutter) clamp(4rem, 8vw, 7rem);
+  background:
+    radial-gradient(45% 55% at 72% 62%, rgb(184 149 90 / 0.16), transparent 70%),
+    radial-gradient(60% 60% at 70% 55%, rgb(58 42 92 / 0.32), transparent 75%),
+    radial-gradient(120% 80% at 50% -10%, var(--night-3), transparent 60%),
+    linear-gradient(180deg, var(--night) 0%, var(--ink) 100%);
+}
+
+/* ---------- Text ---------- */
+.text {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 1.4rem;
+  align-content: start;
+}
+
+.label {
+  margin-top: clamp(1.5rem, 4vw, 3rem);
+  color: var(--gold);
+}
+
+.titleWrap {
+  font-weight: inherit;
+}
+
+.title {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: clamp(3rem, 1.6rem + 5.4vw, 7.6rem);
+  font-weight: var(--fw-light);
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+}
+
+.lede {
+  max-width: 30rem;
+  font-family: var(--font-serif);
+  font-size: var(--fs-lede);
+  font-style: italic;
+  line-height: var(--lh-quote);
+  color: var(--gold-soft);
+}
+
+.intro {
+  max-width: 34rem;
+  color: var(--text-muted);
+}
+
+/* ---------- The procession of volumes ---------- */
+.procession {
+  --spread: 1;
+  --ph: clamp(13rem, 46vw, 19rem);
+  --step: calc(var(--ph) * 0.2);
+  position: relative;
+  height: calc(var(--ph) * 1.18);
+  perspective: 1400px;
+  perspective-origin: 85% 40%;
+}
+
+.vol {
+  position: absolute;
+  right: 6%;
+  bottom: calc(var(--ph) * 0.09);
+  z-index: calc(20 - var(--i));
+  /* Volume 1 in front; each later volume one step further back and to the left. */
+  transform: translate3d(calc(var(--i) * var(--step) * var(--spread) * -1), 0, calc(var(--i) * var(--ph) * -0.3 * var(--spread)));
+  transform-style: preserve-3d;
+}
+
+.book {
+  --book-h: var(--ph);
+  --ry: -24deg;
+  --rx: 3deg;
+}
+
+/* The ground the books stand on: a gilt horizon fading out. */
+.floor {
+  position: absolute;
+  left: -10%;
+  right: 0;
+  bottom: calc(var(--ph) * 0.06);
+  height: 1px;
+  background: linear-gradient(270deg, rgb(216 191 140 / 0.5), rgb(216 191 140 / 0.12) 70%, transparent);
+}
+
+.floor::after {
+  content: "";
+  position: absolute;
+  right: -2%;
+  width: 60%;
+  top: -2rem;
+  height: 4rem;
+  background: radial-gradient(closest-side, rgb(184 149 90 / 0.16), transparent);
+}
+
+@media (min-width: 992px) {
+  .hero {
+    min-height: 100svh;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: center;
+  }
+
+  .label {
+    margin-top: 3.5rem;
+  }
+
+  .procession {
+    --ph: clamp(19rem, 26vw, 27rem);
+    align-self: end;
+    margin-bottom: 2rem;
+  }
+}

@@ -1,0 +1,171 @@
+.section {
+  position: relative;
+  overflow: clip;
+  padding: var(--section-pad) var(--gutter);
+  background:
+    radial-gradient(60% 45% at 50% 22%, rgb(22 33 61 / 0.85), transparent 70%),
+    var(--night);
+}
+
+.label {
+  color: var(--gold);
+  text-align: center;
+}
+
+/* ---------- The sentence ---------- */
+.head {
+  display: grid;
+  justify-items: center;
+  gap: 1.6rem;
+  margin: clamp(2.5rem, 5vw, 4rem) 0 clamp(5rem, 10vw, 8rem);
+  text-align: center;
+}
+
+.headline {
+  display: grid;
+  justify-items: center;
+  gap: 0.3em;
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 1rem + 1.5vw, 2.3rem);
+  font-weight: var(--fw-light);
+  line-height: 1.1;
+  letter-spacing: 0;
+}
+
+.quiet {
+  color: var(--text-muted);
+}
+
+.pair {
+  display: grid;
+  justify-items: center;
+  gap: 0.15em;
+}
+
+.logical {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(2.7rem, 0.8rem + 8.4vw, 9.5rem);
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+  will-change: transform;
+}
+
+.hinge {
+  display: block;
+  width: 1px;
+  height: clamp(2rem, 5vw, 3.5rem);
+  background: linear-gradient(180deg, transparent, var(--gold), transparent);
+  transform-origin: 50% 50%;
+}
+
+.spiritual {
+  display: block;
+  font-size: clamp(2.9rem, 0.8rem + 9vw, 10.4rem);
+  font-style: italic;
+  line-height: 0.95;
+  color: var(--gold-soft);
+  will-change: transform;
+}
+
+.spiritual .quiet {
+  font-size: 0.36em;
+  font-style: normal;
+  vertical-align: 0.6em;
+  margin-right: 0.2em;
+}
+
+.cite {
+  color: var(--text-faint);
+}
+
+/* ---------- Four convictions ---------- */
+.tenets {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 3rem);
+  max-width: 76rem;
+  margin: 0 auto;
+}
+
+.tenet {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+  padding-top: 1.3rem;
+  border-top: 1px solid var(--hair-gold);
+}
+
+.tenetHead {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  color: var(--gold);
+}
+
+.tenetNum {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  color: var(--text-faint);
+}
+
+.tenetQuote {
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.9rem);
+  font-weight: var(--fw-light);
+  line-height: 1.25;
+}
+
+.tenetCite {
+  color: var(--text-faint);
+}
+
+/* ---------- Why "we" ---------- */
+.we {
+  display: grid;
+  gap: 1.4rem;
+  max-width: 46rem;
+  margin: clamp(5rem, 10vw, 8rem) auto 0;
+  text-align: center;
+  justify-items: center;
+}
+
+/* The three parts he counts in "we", set into one mark. */
+.weMark {
+  display: inline-grid;
+  grid-template-columns: repeat(3, auto);
+  gap: 0 1.2rem;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.weMark span + span::before {
+  content: "+";
+  margin-right: 1.2rem;
+  color: var(--text-faint);
+}
+
+.weText {
+  font-family: var(--font-serif);
+  font-size: var(--fs-lede);
+  font-style: italic;
+  line-height: var(--lh-quote);
+  color: var(--text-muted);
+}
+
+@media (min-width: 768px) {
+  .tenets {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(2rem, 5vw, 5rem);
+  }
+}
+
+@media (min-width: 1200px) {
+  .tenets {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: clamp(2rem, 3vw, 3rem);
+  }
+}

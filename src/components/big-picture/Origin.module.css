@@ -1,0 +1,106 @@
+.section {
+  padding: var(--section-pad) var(--gutter);
+  background: var(--ivory);
+  color: var(--paper-ink);
+}
+
+.label {
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+  text-align: center;
+  color: var(--bronze);
+}
+
+.spread {
+  display: grid;
+  gap: 3rem;
+  max-width: 78rem;
+  margin: 0 auto;
+  perspective: 1800px;
+}
+
+.left,
+.right {
+  display: grid;
+  gap: 1.2rem;
+  align-content: start;
+  will-change: transform;
+}
+
+.kind {
+  color: rgb(23 21 15 / 0.55);
+}
+
+/* Scripture: italic, behind a gilt rule. */
+.verse {
+  padding-left: 1.2rem;
+  border-left: 1px solid var(--gold);
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.5rem);
+  font-style: italic;
+  font-weight: var(--fw-light);
+  line-height: 1.25;
+}
+
+.ref {
+  padding-left: 1.2rem;
+  font-family: var(--font-label);
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--bronze);
+}
+
+.note {
+  max-width: 26rem;
+  padding-left: 1.2rem;
+  font-size: var(--fs-small);
+  color: rgb(23 21 15 / 0.65);
+}
+
+.spine {
+  display: none;
+}
+
+/* Stephen's reading: upright serif, in his quotation marks. */
+.reading {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.reading blockquote {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 1.2rem + 1.5vw, 2.7rem);
+  font-weight: var(--fw-light);
+  line-height: 1.15;
+}
+
+.reading figcaption {
+  color: var(--bronze);
+}
+
+.second {
+  margin-top: 1.4rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid rgb(23 21 15 / 0.14);
+}
+
+.second blockquote {
+  font-size: clamp(1.2rem, 1rem + 0.7vw, 1.6rem);
+  line-height: 1.3;
+}
+
+@media (min-width: 768px) {
+  .spread {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    column-gap: clamp(2rem, 5vw, 5.5rem);
+  }
+
+  /* The gutter of the open book. */
+  .spine {
+    display: block;
+    width: 1px;
+    background: linear-gradient(180deg, transparent, rgb(23 21 15 / 0.25) 15%, rgb(23 21 15 / 0.25) 85%, transparent);
+    box-shadow: 0 0 2.5rem 1rem rgb(23 21 15 / 0.05);
+  }
+}

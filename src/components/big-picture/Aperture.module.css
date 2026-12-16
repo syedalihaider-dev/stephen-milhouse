@@ -1,0 +1,213 @@
+.section {
+  position: relative;
+  background: var(--ink);
+}
+
+/* ---------- Static layout (no motion): the sky as a hero, then the line ---------- */
+.travel {
+  position: relative;
+}
+
+.stage {
+  --iris: calc(0.1061 * hypot(100vw, 100svh));
+  position: relative;
+  display: grid;
+  align-content: end;
+  min-height: 100svh;
+  padding: calc(var(--header-h) + 2rem) var(--gutter) clamp(3rem, 7vw, 5rem);
+  overflow: clip;
+}
+
+.sky {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  will-change: clip-path;
+}
+
+.photo {
+  object-fit: cover;
+  will-change: transform;
+}
+
+/* Darkens the field enough for type, heaviest where the title sits. */
+.veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgb(5 6 8 / 0.65) 0%, rgb(5 6 8 / 0.1) 30%, rgb(5 6 8 / 0.25) 55%, rgb(5 6 8 / 0.85) 100%),
+    linear-gradient(90deg, rgb(5 6 8 / 0.55), transparent 60%);
+}
+
+/* The iris: a gilt hairline that rings the last point of sky. */
+.ring {
+  display: none;
+}
+
+.title {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 1.2rem;
+}
+
+.crumbs {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--header-h) + clamp(1.5rem, 4vw, 3rem));
+  left: var(--gutter);
+  right: var(--gutter);
+}
+
+.label {
+  color: var(--gold-soft);
+}
+
+.headline {
+  display: grid;
+  font-family: var(--font-display);
+  font-size: clamp(2.9rem, 1rem + 8.4vw, 9.6rem);
+  font-weight: var(--fw-regular);
+  line-height: 0.98;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.mask {
+  display: block;
+  overflow: clip;
+  overflow-clip-margin: 0.08em;
+  padding-bottom: 0.04em;
+}
+
+.line {
+  display: block;
+  will-change: transform;
+}
+
+.mask:nth-child(2) {
+  padding-left: 0.9em;
+}
+
+.god {
+  color: var(--gilt);
+}
+
+.tagline {
+  position: relative;
+  z-index: 2;
+  margin-top: 1.4rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.6rem);
+  font-style: italic;
+  font-weight: var(--fw-light);
+  color: var(--ivory);
+}
+
+.inward {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 1rem;
+  max-width: 40rem;
+  margin-top: clamp(3rem, 8vw, 5rem);
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--hair-gold);
+}
+
+.inward blockquote {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 1.15rem + 1.8vw, 2.9rem);
+  font-weight: var(--fw-light);
+  line-height: 1.15;
+}
+
+.inward figcaption {
+  color: var(--text-faint);
+}
+
+.credit {
+  position: relative;
+  z-index: 2;
+  margin-top: 2rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--text-faint);
+}
+
+.intro {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: clamp(4rem, 9vw, 7rem) var(--gutter) clamp(5rem, 10vw, 8rem);
+  font-family: var(--font-serif);
+  font-size: var(--fs-lede);
+  line-height: var(--lh-quote);
+  text-align: center;
+  color: var(--text-muted);
+}
+
+/* ---------- With motion: one held stage, the sky stopping down ---------- */
+:global(html[data-motion="on"]) .travel {
+  height: 300svh;
+}
+
+:global(html[data-motion="on"]) .stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 0;
+}
+
+:global(html[data-motion="on"]) .ring {
+  display: block;
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--iris) + 1.6rem);
+  aspect-ratio: 1;
+  margin: calc((var(--iris) + 1.6rem) / -2) 0 0 calc((var(--iris) + 1.6rem) / -2);
+  border: 1px solid var(--hair-gold);
+  border-radius: 50%;
+  box-shadow: 0 0 4rem rgb(226 194 127 / 0.12);
+  pointer-events: none;
+}
+
+:global(html[data-motion="on"]) .inward {
+  position: absolute;
+  top: calc(50% + var(--iris) / 2 + 2.6rem);
+  left: 50%;
+  width: min(38rem, calc(100% - 2 * var(--gutter)));
+  margin: 0;
+  padding: 0;
+  border: 0;
+  transform: translateX(-50%);
+  text-align: center;
+  justify-items: center;
+}
+
+:global(html[data-motion="on"]) .inward blockquote {
+  font-size: clamp(1.35rem, 1rem + 1.4vw, 2.3rem);
+}
+
+/* Fallback size where hypot() is not supported. */
+@supports not (width: hypot(1px, 1px)) {
+  .stage {
+    --iris: 11rem;
+  }
+}
+
+@media (min-width: 992px) {
+  .credit {
+    position: absolute;
+    right: var(--gutter);
+    bottom: clamp(2rem, 4vw, 3rem);
+    margin: 0;
+    max-width: 22rem;
+    text-align: right;
+  }
+
+  .tagline {
+    margin-left: 0.9em;
+  }
+}

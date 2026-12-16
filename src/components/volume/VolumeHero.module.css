@@ -1,0 +1,229 @@
+.hero {
+  position: relative;
+  display: grid;
+  background:
+    radial-gradient(45% 50% at 72% 50%, rgb(184 149 90 / 0.14), transparent 70%),
+    radial-gradient(60% 60% at 70% 50%, rgb(58 42 92 / 0.34), transparent 75%),
+    radial-gradient(120% 80% at 50% -10%, var(--night-3), transparent 60%),
+    linear-gradient(180deg, var(--night) 0%, var(--ink) 100%);
+}
+
+/* ---------- Text ---------- */
+.intro {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 1.3rem;
+  align-content: start;
+  justify-items: start;
+  padding: calc(var(--header-h) + clamp(2rem, 5vw, 4rem)) var(--gutter) 1rem;
+}
+
+.label {
+  margin-top: clamp(1.5rem, 4vw, 2.5rem);
+  color: var(--gold);
+}
+
+.heading {
+  display: grid;
+  gap: 0.8rem;
+  font-weight: inherit;
+}
+
+.title {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: clamp(2.9rem, 1.6rem + 4.6vw, 6.6rem);
+  font-weight: var(--fw-light);
+  line-height: 0.94;
+  letter-spacing: -0.01em;
+}
+
+.titleLine {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.5rem);
+  font-weight: var(--fw-light);
+  line-height: 1.1;
+  color: var(--gold-soft);
+}
+
+.subtitle {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 28rem;
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+}
+
+.tag {
+  justify-self: start;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--hair-gold);
+  font-family: var(--font-label);
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.byline {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.6rem;
+  margin-top: 0.4rem;
+}
+
+/* ---------- The turning book ---------- */
+.turn {
+  position: relative;
+}
+
+:global(html[data-motion="on"]) .turn {
+  height: 260svh;
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  justify-items: center;
+  align-items: center;
+  gap: 1.5rem;
+  min-height: 34rem;
+  padding: 2rem var(--gutter) 3rem;
+  overflow: clip;
+}
+
+:global(html[data-motion="on"]) .stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 0;
+  padding-top: calc(var(--header-h) + 0.5rem);
+}
+
+.halo {
+  position: absolute;
+  inset: 12% 8% 22%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(242 210 140 / 0.3), rgb(226 194 127 / 0.1) 45%, rgb(122 64 170 / 0.18) 70%, transparent 100%);
+  filter: blur(10px);
+  pointer-events: none;
+}
+
+.object {
+  position: relative;
+  z-index: 1;
+}
+
+.book {
+  --book-h: clamp(18rem, 52svh, 26rem);
+  --ry: -24deg;
+  --rx: 3deg;
+}
+
+/* Which face is toward the reader. */
+.faces {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  width: min(100%, 34rem);
+  border-top: 1px solid var(--hair);
+}
+
+.faces li {
+  display: grid;
+  gap: 0.25rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid transparent;
+  margin-top: -1px;
+  opacity: 0.45;
+  transition: opacity 0.5s var(--ease-out), border-color 0.5s var(--ease-out);
+}
+
+.faces li[data-on] {
+  opacity: 1;
+  border-color: var(--gold);
+}
+
+.faceLabel {
+  font-family: var(--font-label);
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+}
+
+.faceText {
+  font-size: var(--fs-small);
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+.hint {
+  display: none;
+}
+
+:global(html[data-motion="on"]) .hint {
+  display: block;
+  position: absolute;
+  right: var(--gutter);
+  bottom: 1.2rem;
+  font-family: var(--font-label);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faces li {
+    transition: none;
+  }
+}
+
+@media (max-width: 599.98px) {
+  .faceText {
+    display: none;
+  }
+
+  :global(html[data-motion="on"]) .hint {
+    display: none;
+  }
+}
+
+/* ---------- Desktop: text on the left stays while the book turns ---------- */
+@media (min-width: 992px) {
+  .hero {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: start;
+  }
+
+  .intro {
+    position: sticky;
+    top: 0;
+    min-height: 100svh;
+    align-content: center;
+    padding: calc(var(--header-h) + 1rem) 0 2rem var(--gutter);
+  }
+
+  .stage {
+    min-height: 100svh;
+    padding-right: var(--gutter);
+  }
+
+  .book {
+    --book-h: clamp(24rem, 64svh, 36rem);
+  }
+}

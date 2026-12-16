@@ -1,0 +1,265 @@
+.section {
+  padding: var(--section-pad) var(--gutter);
+  background:
+    radial-gradient(40% 30% at 100% 10%, rgb(58 42 92 / 0.22), transparent 70%),
+    var(--night);
+}
+
+/* ---------- Head ---------- */
+.head {
+  display: grid;
+  gap: 1.1rem;
+  max-width: 46rem;
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.head > :global(.label) {
+  color: var(--gold);
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-light);
+  line-height: var(--lh-display);
+}
+
+.lede {
+  max-width: 38rem;
+  color: var(--text-muted);
+}
+
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.6rem;
+  margin-top: 0.4rem;
+  font-family: var(--font-label);
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.key li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.key li::before {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+}
+
+/* ---------- Three kinds of material ---------- */
+.key li[data-kind="author"],
+.entry[data-kind="author"] {
+  --kind: var(--gold);
+}
+
+.key li[data-kind="scripture"],
+.entry[data-kind="scripture"] {
+  --kind: var(--ivory);
+}
+
+.key li[data-kind="reference"],
+.entry[data-kind="reference"] {
+  --kind: rgb(239 232 218 / 0.35);
+}
+
+.key li::before {
+  background: var(--kind);
+}
+
+.key li[data-kind="reference"]::before {
+  background: transparent;
+  border: 1px solid var(--kind);
+}
+
+/* ---------- The list with its drawing rule ---------- */
+.body {
+  position: relative;
+  max-width: 56rem;
+}
+
+.rail {
+  position: absolute;
+  top: 0.4rem;
+  bottom: 0;
+  left: 0.3rem;
+  width: 1px;
+  background: var(--hair);
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--gold-soft), var(--gold));
+  transform-origin: top;
+  transform: scaleY(1);
+}
+
+.list {
+  display: grid;
+  gap: clamp(2.2rem, 4vw, 3.2rem);
+}
+
+.entry {
+  position: relative;
+  display: grid;
+  gap: 0.5rem;
+  padding-left: clamp(2rem, 5vw, 3.5rem);
+}
+
+.mark {
+  position: absolute;
+  left: 0;
+  top: 0.32rem;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: var(--night);
+  border: 1px solid var(--kind);
+  transition: background-color 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
+}
+
+/* Without motion every mark is lit; with motion they light as the rule arrives. */
+.entry[data-kind="author"] .mark,
+.entry[data-kind="scripture"] .mark {
+  background: var(--kind);
+}
+
+:global(html[data-motion="on"]) .entry .mark {
+  background: var(--night);
+}
+
+:global(html[data-motion="on"]) .entry.reached[data-kind="author"] .mark,
+:global(html[data-motion="on"]) .entry.reached[data-kind="scripture"] .mark {
+  background: var(--kind);
+  box-shadow: 0 0 14px rgb(226 194 127 / 0.45);
+}
+
+.kind {
+  font-family: var(--font-label);
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--kind);
+}
+
+.entry[data-kind="scripture"] .kind {
+  color: var(--text-muted);
+}
+
+/* The manuscript's own heading. */
+.heading {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.5rem);
+  font-weight: var(--fw-light);
+  line-height: 1.1;
+}
+
+/* The site's description where the manuscript gives no heading. */
+.described {
+  max-width: 36rem;
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-regular);
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.note {
+  max-width: 36rem;
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+}
+
+.extract {
+  max-width: 40rem;
+  margin-top: 0.3rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.15rem, 1rem + 0.5vw, 1.4rem);
+  line-height: 1.45;
+  color: var(--ivory);
+}
+
+.extract p::before {
+  content: "“";
+}
+
+.extract p::after {
+  content: "”";
+}
+
+.meta {
+  font-family: var(--font-label);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+/* Reference material: present, but quieter. */
+.entry[data-kind="reference"] .heading {
+  font-size: clamp(1.2rem, 1rem + 0.7vw, 1.6rem);
+  color: var(--text-muted);
+}
+
+/* ---------- Where it continues ---------- */
+.continues {
+  display: grid;
+  gap: 0.8rem;
+  max-width: 46rem;
+  margin-top: clamp(4rem, 8vw, 6rem);
+  padding-top: 2rem;
+  border-top: 1px solid var(--hair-gold);
+}
+
+.contText {
+  color: var(--text-muted);
+}
+
+.contVerse {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.4rem, 1.1rem + 1.1vw, 2.2rem);
+  line-height: 1.25;
+}
+
+.continues > :global(.label) {
+  color: var(--gold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mark {
+    transition: none;
+  }
+}
+
+@media (min-width: 992px) {
+  .section {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    column-gap: clamp(3rem, 6vw, 7rem);
+    align-items: start;
+  }
+
+  .head {
+    position: sticky;
+    top: calc(var(--header-h) + 2rem);
+    margin-bottom: 0;
+  }
+
+  .title {
+    font-size: clamp(2.8rem, 1.6rem + 2.6vw, 4.8rem);
+  }
+
+  .continues {
+    grid-column: 2;
+  }
+}

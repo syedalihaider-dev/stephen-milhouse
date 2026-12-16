@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { gsap } from "@/lib/animations/gsap";
 import { lockScroll, ui } from "@/lib/store";
 import { prefersReducedMotion } from "@/lib/constants/media";
@@ -16,11 +17,13 @@ const WORDS = ["Where", "does", "GOD", "live?"];
  * and the horizon opens like a shutter onto the hero.
  *
  * Once per session (sessionStorage + inline head script), skippable with a
- * click or Esc, never shown under reduced motion.
+ * click or Esc, never shown under reduced motion. It belongs to the
+ * homepage: arriving on an inner page skips it.
  */
 export default function Opening() {
   const root = useRef<HTMLDivElement>(null);
   const [gone, setGone] = useState(false);
+  const onHome = usePathname() === "/";
 
   useEffect(() => {
     const el = root.current;
@@ -29,7 +32,7 @@ export default function Opening() {
       seen = sessionStorage.getItem(SEEN_KEY) === "1";
     } catch {}
 
-    if (!el || seen || prefersReducedMotion()) {
+    if (!el || seen || !onHome || prefersReducedMotion()) {
       ui.set({ introDone: true, introPlayed: false });
       const id = requestAnimationFrame(() => setGone(true));
       return () => cancelAnimationFrame(id);
@@ -82,9 +85,11 @@ export default function Opening() {
       ctx.revert();
       if (!finished) lockScroll(false);
     };
+    // Mount-only: the opening plays once, on the page it was loaded on.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  if (gone) return null;
+  if (gone || !onHome) return null;
 
   return (
     <div ref={root} className={styles.opening} aria-hidden="true" data-opening="">

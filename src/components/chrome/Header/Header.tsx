@@ -1,16 +1,19 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import Logo from "@/components/common/Logo/Logo";
 import OrderButton from "@/components/common/OrderDialog/OrderButton";
-import { primaryNav } from "@/data/navigation";
+import { homeHash, primaryNav } from "@/data/navigation";
 import { volumeOne } from "@/data/books";
 import { site } from "@/data/site";
 import { lockScroll, scrollToHash, ui, useUi } from "@/lib/store";
 import styles from "./Header.module.css";
 
 const EASE = [0.76, 0, 0.24, 1] as const;
+const MotionLink = motion.create(Link);
 
 /**
  * Fixed chrome: monogram + wordmark, the order action and a menu. It hides
@@ -18,6 +21,8 @@ const EASE = [0.76, 0, 0.24, 1] as const;
  * ivory chapters (sections with data-tone="light").
  */
 export default function Header() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
   const menuOpen = useUi((s) => s.menuOpen);
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -38,7 +43,7 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Which chapter sits under the header band?
+  // Which chapter sits under the header band? Re-read on every page.
   useEffect(() => {
     const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-tone]"));
     if (!sections.length) return;
@@ -61,7 +66,7 @@ export default function Header() {
       io.disconnect();
       window.removeEventListener("swm:tone", update);
     };
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -74,11 +79,15 @@ export default function Header() {
     };
   }, [menuOpen]);
 
+  // Homepage chapters scroll smoothly when already on the homepage;
+  // everything else is a normal page navigation.
   const go = (href: string) => (e: React.MouseEvent) => {
-    e.preventDefault();
+    const hash = href === "/" ? "#top" : homeHash(href);
     const wasOpen = ui.get().menuOpen;
     ui.set({ menuOpen: false });
-    window.setTimeout(() => scrollToHash(href), wasOpen ? 420 : 0);
+    if (!isHome || !hash) return;
+    e.preventDefault();
+    window.setTimeout(() => scrollToHash(hash), wasOpen ? 420 : 0);
   };
 
   const cls = [
@@ -94,9 +103,9 @@ export default function Header() {
   return (
     <header className={cls}>
       <div className={styles.bar}>
-        <a href="#top" className={styles.brand} onClick={go("#top")} aria-label={`${site.author} — back to top`}>
+        <Link href="/" className={styles.brand} onClick={go("/")} aria-label={isHome ? `${site.author} — back to top` : `${site.author} — home`}>
           <Logo />
-        </a>
+        </Link>
         <div className={styles.end}>
           <OrderButton variant="text" className={styles.order}>
             Order Vol. I
@@ -130,16 +139,17 @@ export default function Header() {
               <ol>
                 {primaryNav.map((item, i) => (
                   <li key={item.href} className={styles.menuItem}>
-                    <motion.a
+                    <MotionLink
                       href={item.href}
                       onClick={go(item.href)}
+                      aria-current={pathname === item.href ? "page" : undefined}
                       initial={{ y: "110%" }}
                       animate={{ y: 0 }}
                       exit={{ y: "-110%" }}
                       transition={{ duration: 0.8, ease: EASE, delay: 0.18 + i * 0.05 }}
                     >
                       {item.label}
-                    </motion.a>
+                    </MotionLink>
                   </li>
                 ))}
               </ol>

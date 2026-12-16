@@ -1,0 +1,159 @@
+.section {
+  position: relative;
+  padding: var(--section-pad) var(--gutter);
+  background: var(--charcoal);
+}
+
+.head {
+  display: grid;
+  gap: 1.2rem;
+  max-width: 54rem;
+  margin-bottom: clamp(3.5rem, 7vw, 5.5rem);
+}
+
+.label {
+  color: var(--gold);
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-light);
+  font-style: italic;
+  line-height: var(--lh-display);
+}
+
+.lead {
+  display: grid;
+  gap: 0.8rem;
+  max-width: 40rem;
+  margin-top: 0.6rem;
+}
+
+.lead blockquote {
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.5rem);
+  line-height: 1.35;
+  color: var(--text-muted);
+}
+
+.lead figcaption {
+  color: var(--text-faint);
+}
+
+/* ---------- The ledger ---------- */
+.ledger {
+  display: grid;
+  max-width: 76rem;
+}
+
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: clamp(3.6rem, 9vw, 8rem) minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: clamp(1rem, 3vw, 2.5rem);
+  padding: clamp(1.1rem, 2.4vw, 1.7rem) 0;
+}
+
+.rule {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--hair);
+  transform-origin: 0 50%;
+}
+
+.num {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 1rem + 2.4vw, 3.4rem);
+  line-height: 1;
+  color: var(--text-faint);
+}
+
+.item {
+  display: grid;
+  gap: 0.8rem;
+  justify-items: start;
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 1rem + 1.4vw, 2.5rem);
+  font-weight: var(--fw-light);
+  line-height: 1.15;
+}
+
+.gapRow {
+  padding-block: 0.6rem;
+}
+
+.gapRow .num {
+  font-size: clamp(0.9rem, 0.8rem + 0.4vw, 1.2rem);
+  letter-spacing: 0.1em;
+}
+
+.gapRow .item {
+  font-size: 1.4rem;
+  color: var(--text-faint);
+}
+
+/* Number 13: where GOD lives. */
+.hinge .num {
+  color: var(--gilt);
+}
+
+.hinge .item {
+  font-style: italic;
+  color: var(--gold-soft);
+}
+
+.hinge .rule {
+  background: var(--hair-gold);
+}
+
+.toAnswer {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--font-label);
+  font-size: var(--fs-micro);
+  font-style: normal;
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--gold);
+  transition: color 0.3s ease;
+}
+
+/* A drawn arrow pointing down the page. */
+.toAnswer::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+}
+
+.toAnswer:hover,
+.toAnswer:focus-visible {
+  color: var(--ivory);
+}
+
+.foot {
+  display: grid;
+  gap: 0.8rem;
+  max-width: 44rem;
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--hair);
+}
+
+.source {
+  color: var(--text-faint);
+}
+
+.note {
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+}

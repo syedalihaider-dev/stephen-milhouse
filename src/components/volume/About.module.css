@@ -1,0 +1,145 @@
+.section {
+  display: grid;
+  gap: clamp(3rem, 6vw, 5rem);
+  padding: var(--section-pad) var(--gutter);
+  background: var(--ivory);
+  color: var(--paper-ink);
+}
+
+/* ---------- The back cover, flat ---------- */
+.cover {
+  display: grid;
+  gap: 0.9rem;
+  width: min(100%, 24rem);
+  justify-self: center;
+  align-self: start;
+}
+
+.cover img {
+  width: 100%;
+  height: auto;
+  box-shadow: 0 30px 60px -30px rgb(23 21 15 / 0.55), 0 2px 6px rgb(23 21 15 / 0.2);
+}
+
+.cover figcaption {
+  color: rgb(23 21 15 / 0.55);
+}
+
+/* ---------- Text ---------- */
+.text {
+  display: grid;
+  gap: 1.4rem;
+  align-content: start;
+  max-width: 40rem;
+}
+
+.label {
+  color: var(--bronze);
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-light);
+  line-height: var(--lh-heading);
+}
+
+.desc {
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 1rem + 0.5vw, 1.4rem);
+  line-height: 1.5;
+}
+
+.cite {
+  color: rgb(23 21 15 / 0.55);
+}
+
+/* The manuscript's own title page, set as a leaf of paper. */
+.titlePage {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1.6rem;
+}
+
+.tpLabel {
+  color: var(--bronze);
+}
+
+.tpSheet {
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  padding: clamp(2rem, 5vw, 3.2rem) 1.5rem;
+  background: #f7f2e7;
+  border: 1px solid rgb(135 102 64 / 0.25);
+  box-shadow: inset 0 0 0 6px #f7f2e7, inset 0 0 0 7px rgb(135 102 64 / 0.2);
+  text-align: center;
+}
+
+.tp0 {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 0.9rem + 0.9vw, 1.6rem);
+  letter-spacing: 0.06em;
+}
+
+.tp1 {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.2rem, 1rem + 0.7vw, 1.6rem);
+  color: var(--bronze);
+}
+
+.tp2,
+.tp3,
+.tp4 {
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgb(23 21 15 / 0.7);
+}
+
+.tp2 {
+  margin-top: 0.8rem;
+}
+
+.excerpt {
+  display: grid;
+  gap: 0.8rem;
+  margin-top: 1.2rem;
+  padding-left: 1.2rem;
+  border-left: 1px solid var(--gold);
+}
+
+.excerpt blockquote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.1rem, 0.95rem + 0.5vw, 1.35rem);
+  line-height: 1.5;
+}
+
+.excerpt blockquote span {
+  display: block;
+  margin-top: 0.4rem;
+  font-family: var(--font-display);
+  font-style: normal;
+  font-size: 0.9em;
+  letter-spacing: 0.08em;
+}
+
+.excerpt figcaption {
+  color: rgb(23 21 15 / 0.55);
+}
+
+@media (min-width: 992px) {
+  .section {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: clamp(3rem, 7vw, 8rem);
+  }
+
+  .cover {
+    position: sticky;
+    top: calc(var(--header-h) + 2rem);
+    width: min(100%, 26rem);
+  }
+}

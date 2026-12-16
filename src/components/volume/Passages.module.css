@@ -1,0 +1,39 @@
+.section {
+  padding: clamp(5rem, 3rem + 7vw, 9rem) var(--gutter);
+  background: var(--ink);
+}
+
+.label {
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+  color: var(--gold);
+}
+
+.list {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.figure {
+  display: grid;
+  gap: 1rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--hair-gold);
+}
+
+.quote {
+  font-family: var(--font-serif);
+  font-size: clamp(1.45rem, 1.1rem + 1.2vw, 2.2rem);
+  font-weight: var(--fw-light);
+  line-height: 1.25;
+}
+
+.cite {
+  color: var(--text-faint);
+}
+
+@media (min-width: 992px) {
+  .list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: clamp(2rem, 4vw, 4rem);
+  }
+}

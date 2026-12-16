@@ -77,6 +77,18 @@
   color: var(--text-faint);
 }
 
+.allVolumes {
+  justify-self: start;
+  margin-top: 0.4rem;
+  font-family: var(--font-label);
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  border-bottom: 1px solid var(--hair-gold);
+  padding-bottom: 0.2rem;
+}
+
 .soon {
   color: var(--text-faint);
 }

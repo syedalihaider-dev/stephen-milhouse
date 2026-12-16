@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { lockScroll, scrollToHash, ui, useUi } from "@/lib/store";
 import { volumeOne } from "@/data/books";
@@ -16,6 +17,7 @@ import styles from "./OrderDialog.module.css";
 export default function OrderDialog() {
   const open = useUi((s) => s.orderOpen);
   const panel = useRef<HTMLDivElement>(null);
+  const router = useRouter();
   const returnFocus = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -50,9 +52,11 @@ export default function OrderDialog() {
   }, [open]);
 
   const close = () => ui.set({ orderOpen: false });
+  // The sign-up form lives on the homepage.
   const toNewsletter = () => {
     close();
-    window.setTimeout(() => scrollToHash("#newsletter"), 120);
+    if (document.querySelector("#newsletter")) window.setTimeout(() => scrollToHash("#newsletter"), 120);
+    else router.push("/#newsletter");
   };
 
   const cover = volumeOne.assets!;

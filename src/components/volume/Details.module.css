@@ -1,0 +1,67 @@
+.section {
+  padding: clamp(5rem, 3rem + 7vw, 9rem) var(--gutter);
+  background: var(--charcoal);
+  border-top: 1px solid var(--hair);
+}
+
+.label {
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+  color: var(--gold);
+}
+
+.list {
+  display: grid;
+  border-top: 1px solid var(--hair);
+}
+
+.row {
+  display: grid;
+  gap: 0.3rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--hair);
+}
+
+.row dt {
+  font-family: var(--font-label);
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.row dd {
+  display: grid;
+  gap: 0.2rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 1rem + 0.5vw, 1.4rem);
+  line-height: 1.35;
+}
+
+.note {
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+  color: var(--gold-soft);
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+  margin-top: 2rem;
+}
+
+.footNote {
+  max-width: 34rem;
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+}
+
+@media (min-width: 768px) {
+  .row {
+    grid-template-columns: 12rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: 2rem;
+  }
+}

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Logo from "@/components/common/Logo/Logo";
 import { books } from "@/data/books";
 import { legalPages, plannedPages, primaryNav, type PlannedPage } from "@/data/navigation";
@@ -5,7 +6,7 @@ import { contact, site, socials } from "@/data/site";
 import styles from "./Footer.module.css";
 
 function Planned({ page }: { page: PlannedPage }) {
-  if (page.ready) return <a href={page.href}>{page.label}</a>;
+  if (page.ready) return <Link href={page.href}>{page.label}</Link>;
   return (
     <span className={styles.soon}>
       {page.label} <em>Soon</em>
@@ -14,7 +15,7 @@ function Planned({ page }: { page: PlannedPage }) {
 }
 
 /**
- * The colophon. Brand, the page's chapters, the ten volumes, planned pages
+ * The colophon. Brand, the main sections, the ten volumes, planned pages
  * and contact — placeholders until supplied; socials render only from
  * verified URLs in data/site.ts. The name is set into the foot of the page.
  */
@@ -29,12 +30,12 @@ export default function Footer() {
           </p>
         </div>
 
-        <nav className={styles.col} aria-label="Footer — this page">
+        <nav className={styles.col} aria-label="Footer — explore">
           <h2 className={styles.colTitle}>Explore</h2>
           <ul>
             {primaryNav.map((n) => (
               <li key={n.href}>
-                <a href={n.href}>{n.label}</a>
+                <Link href={n.href}>{n.label}</Link>
               </li>
             ))}
           </ul>
@@ -46,10 +47,19 @@ export default function Footer() {
             {books.map((b) => (
               <li key={b.number}>
                 <span className={styles.volNum}>{b.roman}</span>
-                {b.title ? <a href="#volume-one">{b.title}</a> : <span className={styles.soon}>Title to be announced</span>}
+                {b.title && b.pageReady ? (
+                  <Link href={b.href}>{b.title}</Link>
+                ) : b.title ? (
+                  <span>{b.title}</span>
+                ) : (
+                  <span className={styles.soon}>Title to be announced</span>
+                )}
               </li>
             ))}
           </ol>
+          <Link href="/the-series" className={styles.allVolumes}>
+            The series
+          </Link>
         </nav>
 
         <div className={styles.col}>

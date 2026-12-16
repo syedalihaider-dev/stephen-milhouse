@@ -1,0 +1,308 @@
+.section {
+  position: relative;
+  padding: var(--section-pad) var(--gutter);
+  background:
+    radial-gradient(50% 40% at 0% 40%, rgb(58 42 92 / 0.22), transparent 70%),
+    var(--night);
+}
+
+/* ---------- Head ---------- */
+.head {
+  display: grid;
+  gap: 1.1rem;
+  max-width: 44rem;
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.head :global(.label) {
+  color: var(--gold);
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-light);
+  line-height: var(--lh-display);
+}
+
+.note {
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+}
+
+/* ---------- Ribbon: the whole manuscript, page 1 to the last ---------- */
+.body {
+  display: grid;
+  gap: 2rem;
+}
+
+/* Small screens: pinned to the top edge (the header hides while reading down). */
+.ribbonWrap {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  margin-inline: calc(var(--gutter) * -1);
+  padding: 0.9rem var(--gutter) 1.6rem;
+  background: linear-gradient(180deg, var(--night) calc(100% - 0.9rem), rgb(7 11 22 / 0));
+}
+
+.ribbon {
+  position: relative;
+  height: 2.2rem;
+  border: 1px solid var(--hair-gold);
+}
+
+.segment {
+  --cloth: hsl(calc(276 - var(--tone) * 4.5) calc(40% - var(--tone) * 1.4%) calc(30% - var(--tone) * 1.1%));
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--from) * 100%);
+  width: calc((var(--to) - var(--from)) * 100%);
+  display: grid;
+  place-items: center;
+  background: var(--cloth);
+  box-shadow: inset -1px 0 0 var(--night);
+  transition: background-color 0.5s var(--ease-out), box-shadow 0.5s var(--ease-out);
+}
+
+.segment[data-real] {
+  background: linear-gradient(180deg, var(--plum-3), var(--plum-2));
+}
+
+.segment[data-on] {
+  z-index: 2;
+  background: linear-gradient(180deg, var(--gilt), var(--gold));
+  box-shadow: 0 0 24px rgb(226 194 127 / 0.35);
+}
+
+.segNum {
+  font-family: var(--font-display);
+  font-size: 0.56rem;
+  letter-spacing: 0.06em;
+  color: rgb(239 232 218 / 0.7);
+}
+
+.segment[data-on] .segNum {
+  color: var(--ink);
+}
+
+/* Page marks along the ribbon. */
+.tick {
+  position: absolute;
+  top: 100%;
+  left: calc(var(--at) * 100%);
+  width: 1px;
+  height: 0.4rem;
+  background: var(--hair-gold);
+}
+
+.tick span {
+  position: absolute;
+  top: 0.45rem;
+  left: 0;
+  transform: translateX(-50%);
+  font-family: var(--font-label);
+  font-size: 0.56rem;
+  letter-spacing: 0.08em;
+  color: var(--text-faint);
+}
+
+.tick[data-edge="start"] span {
+  transform: none;
+}
+
+.tick[data-edge="end"] span {
+  transform: translateX(-100%);
+}
+
+.readout {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.4rem;
+  font-family: var(--font-label);
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.readVol {
+  color: var(--gold-soft);
+}
+
+/* ---------- The list ---------- */
+.list {
+  display: grid;
+  border-top: 1px solid var(--hair);
+}
+
+.row {
+  border-bottom: 1px solid var(--hair);
+}
+
+.card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(1.2rem, 3vw, 2.5rem);
+  align-items: center;
+  padding: clamp(1.6rem, 3vw, 2.4rem) 0;
+}
+
+.visual {
+  display: grid;
+  place-items: center;
+  width: calc(var(--vh) * 0.82);
+  --vh: clamp(7.5rem, 24vw, 10rem);
+}
+
+.book {
+  --book-h: var(--vh);
+  --ry: -26deg;
+}
+
+.info {
+  display: grid;
+  gap: 0.7rem;
+  justify-items: start;
+}
+
+.vol {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.name {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.6rem);
+  font-weight: var(--fw-light);
+  line-height: 1.08;
+  transition: color 0.5s var(--ease-out);
+}
+
+.name em {
+  display: block;
+  font-size: 0.72em;
+  color: var(--gold-soft);
+}
+
+.pending {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.row[data-on] .pending {
+  color: var(--ivory);
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.8rem;
+  font-size: var(--fs-small);
+}
+
+.facts div {
+  display: flex;
+  gap: 0.6rem;
+  align-items: baseline;
+}
+
+.facts dt {
+  font-family: var(--font-label);
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.facts dd {
+  color: var(--text-muted);
+}
+
+.cta {
+  margin-top: 0.3rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .segment,
+  .name {
+    transition: none;
+  }
+}
+
+/* ---------- Desktop: the ribbon stands beside the list ---------- */
+@media (min-width: 992px) {
+  .body {
+    grid-template-columns: 8rem minmax(0, 1fr);
+    gap: clamp(3rem, 6vw, 7rem);
+    align-items: start;
+  }
+
+  .ribbonWrap {
+    top: calc(var(--header-h) + 2rem);
+    height: calc(100svh - var(--header-h) - 5rem);
+    max-height: 46rem;
+    margin: 0;
+    padding: 0;
+    background: none;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  .ribbon {
+    width: 2.6rem;
+    height: auto;
+  }
+
+  .segment {
+    left: 0;
+    right: 0;
+    width: auto;
+    top: calc(var(--from) * 100%);
+    bottom: auto;
+    height: calc((var(--to) - var(--from)) * 100%);
+    box-shadow: inset 0 -1px 0 var(--night);
+  }
+
+  .segNum {
+    font-size: 0.62rem;
+  }
+
+  .tick {
+    top: calc(var(--at) * 100%);
+    left: 100%;
+    width: 0.5rem;
+    height: 1px;
+  }
+
+  .tick span,
+  .tick[data-edge] span {
+    top: 0;
+    left: 0.8rem;
+    transform: translateY(-50%);
+  }
+
+  .readout {
+    flex-direction: column;
+    gap: 0.3rem;
+    margin-top: 1.2rem;
+  }
+
+  .row {
+    opacity: 1;
+  }
+
+  .card {
+    grid-template-columns: 12rem minmax(0, 1fr);
+  }
+
+  .visual {
+    --vh: 11.5rem;
+    width: 100%;
+  }
+}

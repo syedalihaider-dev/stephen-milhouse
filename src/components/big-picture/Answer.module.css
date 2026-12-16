@@ -1,0 +1,298 @@
+.section {
+  position: relative;
+  overflow: clip;
+  background:
+    radial-gradient(50% 40% at 50% 100%, rgb(59 29 90 / 0.4), transparent 75%),
+    var(--ink);
+  scroll-margin-top: 0;
+}
+
+/* ---------- Static layout ---------- */
+.travel {
+  padding: var(--section-pad) var(--gutter) 0;
+}
+
+.stage {
+  display: grid;
+}
+
+.column {
+  display: none;
+}
+
+.text {
+  display: grid;
+  gap: 1.6rem;
+  max-width: 58rem;
+}
+
+.label {
+  color: var(--gold);
+}
+
+.lines {
+  display: grid;
+  gap: clamp(1.4rem, 3vw, 2rem);
+}
+
+.line {
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 1.2rem + 2.8vw, 4.2rem);
+  font-weight: var(--fw-light);
+  line-height: 1.08;
+}
+
+.line:last-child {
+  color: var(--gold-soft);
+  font-style: italic;
+}
+
+.cite {
+  color: var(--text-faint);
+}
+
+/* ---------- The word ---------- */
+.love {
+  display: grid;
+  justify-items: center;
+  gap: 1.4rem;
+  padding: clamp(6rem, 14vw, 11rem) var(--gutter) clamp(4rem, 8vw, 6rem);
+  text-align: center;
+}
+
+.love blockquote {
+  display: grid;
+  justify-items: center;
+  gap: clamp(1rem, 2.4vw, 1.6rem);
+}
+
+.loveBefore,
+.loveAfter {
+  max-width: 34rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 1rem + 0.8vw, 1.7rem);
+  font-style: italic;
+  line-height: 1.3;
+  color: var(--text-muted);
+}
+
+.loveWord {
+  font-family: var(--font-display);
+  font-size: clamp(3.4rem, 1rem + 11vw, 12rem);
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--gilt);
+  text-shadow: 0 0 3rem rgb(226 194 127 / 0.25);
+}
+
+.lovePart {
+  display: inline-block;
+}
+
+.loveDots {
+  font-size: 0.4em;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+}
+
+.love figcaption {
+  color: var(--text-faint);
+}
+
+/* ---------- First stated, and the science note ---------- */
+.context {
+  display: grid;
+  gap: 2.5rem;
+  max-width: 78rem;
+  margin: 0 auto;
+  padding: 0 var(--gutter) clamp(6rem, 12vw, 10rem);
+}
+
+.first {
+  display: grid;
+  gap: 0.9rem;
+  align-content: start;
+  padding-top: 1.3rem;
+  border-top: 1px solid var(--hair-gold);
+}
+
+.firstLabel {
+  color: var(--gold);
+}
+
+.first blockquote {
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 1.05rem + 0.9vw, 1.9rem);
+  font-weight: var(--fw-light);
+  line-height: 1.25;
+}
+
+.first figcaption {
+  color: var(--text-faint);
+}
+
+/* Science, in the site's voice: plain sans on a squared leaf, as on the specimen above. */
+.science {
+  display: grid;
+  gap: 0.8rem;
+  align-content: start;
+  padding: 1.3rem 1.4rem 1.5rem;
+  border-top: 2px solid var(--gold);
+  background:
+    linear-gradient(rgb(239 232 218 / 0.04) 1px, transparent 1px) 0 0 / 100% 1.25rem,
+    linear-gradient(90deg, rgb(239 232 218 / 0.04) 1px, transparent 1px) 0 0 / 1.25rem 100%,
+    var(--charcoal-2);
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.scienceLabel {
+  color: var(--gold-soft);
+}
+
+/* ---------- The last line of the books ---------- */
+.final {
+  display: grid;
+  justify-items: center;
+  gap: 1.6rem;
+  padding: clamp(6rem, 12vw, 10rem) var(--gutter) var(--section-pad);
+  border-top: 1px solid var(--hair);
+  text-align: center;
+}
+
+.finalLead {
+  color: var(--gold);
+}
+
+.finalLine {
+  max-width: 16ch;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 0.8rem + 7.6vw, 8.6rem);
+  line-height: 1;
+  letter-spacing: 0.03em;
+  text-wrap: balance;
+}
+
+.finalMask {
+  display: inline-block;
+  overflow: clip;
+  overflow-clip-margin: 0.08em;
+  vertical-align: top;
+  padding-bottom: 0.06em;
+}
+
+.finalWord {
+  display: inline-block;
+  will-change: transform;
+}
+
+.god {
+  color: var(--gilt);
+}
+
+.finalCite {
+  color: var(--text-faint);
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1.2rem 2rem;
+  margin-top: 1rem;
+}
+
+@media (min-width: 992px) {
+  .context {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: clamp(3rem, 6vw, 6rem);
+  }
+}
+
+/* ---------- With motion: the held stage and the rising point ---------- */
+:global(html[data-motion="on"]) .travel {
+  height: 340svh;
+  padding: 0 var(--gutter);
+}
+
+:global(html[data-motion="on"]) .stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: clamp(1.6rem, 6vw, 7rem);
+  align-items: center;
+  padding: calc(var(--header-h) + 2rem) 0 3rem;
+}
+
+:global(html[data-motion="on"]) .column {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  justify-items: center;
+  gap: 1rem;
+  height: min(70svh, 40rem);
+}
+
+:global(html[data-motion="on"]) .marks {
+  font-family: var(--font-label);
+  font-size: 0.6rem;
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--text-faint);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+:global(html[data-motion="on"]) .track {
+  position: relative;
+  width: 1px;
+  background: var(--hair);
+}
+
+:global(html[data-motion="on"]) .trail {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, var(--gold), var(--gilt));
+  transform-origin: 50% 100%;
+}
+
+:global(html[data-motion="on"]) .point {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 11px;
+  height: 11px;
+  margin: -5.5px 0 0 -5.5px;
+  border-radius: 50%;
+  background: var(--gilt);
+  box-shadow:
+    0 0 0 5px rgb(226 194 127 / 0.15),
+    0 0 1.6rem 0.4rem rgb(226 194 127 / 0.55);
+  animation: beat 1.6s ease-in-out infinite;
+}
+
+/* The lines take their turn; earlier ones stay above, dimmed. */
+:global(html[data-motion="on"]) .lines {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1rem, 2.4vh, 1.8rem);
+}
+
+@keyframes beat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  14% {
+    transform: scale(1.35);
+  }
+  28% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.2);
+  }
+}
