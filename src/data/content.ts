@@ -4,7 +4,7 @@
  * EDITORIAL RULES (see docs/CONTENT-APPROVAL.md):
  *  - Every `text` attributed to Stephen is an EXACT extract from the supplied
  *    manuscript (content-source/manuscripts) or from the supplied cover
- *    (public/images/stephen-milhouse-book-cover.jpg). Spelling, capitals and
+ *    (public/images/stephen-milhouse-book-cover-updated.jpg). Spelling, capitals and
  *    punctuation are his — "Mistery", "wonderous", "GODS’" are intentional.
  *  - An ellipsis (…) inside an extract marks an omission made for length and
  *    is listed in the approval document.
@@ -480,19 +480,19 @@ export const insightsCopy = {
       kind: "insight",
       name: "Insights",
       note: "Essays on Genesis, scripture and science",
-      image: { src: "/images/notebook/cover-detail.webp", alt: "Detail of the Volume 1 cover: the gilt title above the Earth held in two hands", caption: "Volume 1 cover, detail" },
+      image: { src: "/images/notebook/cover-detail-v2.webp", alt: "Detail of the Volume 1 cover: the gilt title above the Earth held in two hands", caption: "Volume 1 cover, detail" },
     },
     {
       kind: "update",
       name: "Project updates",
       note: "News from the ten-volume manuscript",
-      image: { src: "/images/notebook/cover-front-spine.webp", alt: "The front cover and spine of Volume 1, I Know Where GOD Lives", caption: "Volume 1, front cover and spine" },
+      image: { src: "/images/notebook/cover-front-spine-v2.webp", alt: "The front cover and spine of Volume 1, I Know Where GOD Lives", caption: "Volume 1, front cover and spine" },
     },
     {
       kind: "media",
       name: "Media & interviews",
       note: "Conversations and appearances",
-      image: { src: "/images/notebook/cover-back.webp", alt: "The back cover of Volume 1, with About the Book and About the Author", caption: "Volume 1, back cover" },
+      image: { src: "/images/notebook/cover-back-v2.webp", alt: "The back cover of Volume 1, with About the Book and About the Author", caption: "Volume 1, back cover" },
     },
   ] as const,
   empty: "No entries yet",

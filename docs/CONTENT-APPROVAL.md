@@ -95,7 +95,7 @@ Personal email addresses appear in the manuscript. They have deliberately **not*
 
 ## 7. Assets
 
-- The Volume 1 cover is the supplied wraparound file, cropped into front, spine and back (`npm run assets` regenerates them). No artwork was generated or altered.
+- The Volume 1 cover is the updated official wraparound file (`public/images/stephen-milhouse-book-cover-updated.jpg`), cropped into front, spine and back, plus the notebook crops and the Open Graph image (`npm run assets` regenerates them all). No artwork was generated or altered. The previous cover file has been removed.
 - **Photography** (all from the NASA image library, public domain; credit lines shown on the page):
   - "The Bigger Picture": Pillars of Creation (NASA, ESA / Hubble); the Moon over Earth's atmosphere (NASA, Expedition 51); the Cosmic Cliffs of the Carina Nebula (NASA, ESA, CSA, STScI / Webb); an orbital sunrise (NASA, Expedition 24); galaxy cluster Abell 1689 (NASA, ESA / Hubble); Earth rising over the Moon (NASA / Goddard / Arizona State University); Webb's First Deep Field (NASA, ESA, CSA, STScI / Webb).
   - "Meet Stephen": Chicago at night, photographed from the International Space Station (NASA, Expedition 7).

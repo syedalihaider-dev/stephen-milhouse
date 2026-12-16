@@ -51,15 +51,15 @@ export type Book = {
 };
 
 export const volumeOneAssets: BookAssets = {
-  front: "/images/books/volume-1/front.webp",
-  frontAvif: "/images/books/volume-1/front.avif",
-  frontSmall: "/images/books/volume-1/front-420.webp",
-  frontJpg: "/images/books/volume-1/front.jpg",
-  spine: "/images/books/volume-1/spine.webp",
-  back: "/images/books/volume-1/back.webp",
-  width: 723,
-  height: 1024,
-  spineWidth: 89,
+  front: "/images/books/volume-1/front-v2.webp",
+  frontAvif: "/images/books/volume-1/front-v2.avif",
+  frontSmall: "/images/books/volume-1/front-420-v2.webp",
+  frontJpg: "/images/books/volume-1/front-v2.jpg",
+  spine: "/images/books/volume-1/spine-v2.webp",
+  back: "/images/books/volume-1/back-v2.webp",
+  width: 1080,
+  height: 1532,
+  spineWidth: 139,
 };
 
 const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];

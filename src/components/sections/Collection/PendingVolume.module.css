@@ -1,7 +1,7 @@
 .scene {
   --h: var(--book-h, 360px);
   --w: calc(var(--h) * 0.706);
-  --d: calc(var(--h) * 0.087);
+  --d: calc(var(--h) * 0.091);
   /* Cloth: the cover's royal purple, deepening towards midnight volume by volume. */
   --cloth: hsl(calc(276 - var(--tone, 1) * 4.5) calc(44% - var(--tone, 1) * 1.6%) calc(34% - var(--tone, 1) * 1.3%));
   --cloth-dark: hsl(calc(276 - var(--tone, 1) * 4.5) calc(40% - var(--tone, 1) * 1.6%) calc(18% - var(--tone, 1) * 0.6%));

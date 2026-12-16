@@ -21,7 +21,7 @@ npm run dev      # development
 npm run build    # production build
 npm run start    # serve the build
 npm run lint
-npm run assets   # re-crop cover images, OG image and apple icon from public/images/stephen-milhouse-book-cover.jpg
+npm run assets   # re-crop cover images, OG image and apple icon from public/images/stephen-milhouse-book-cover-updated.jpg
 ```
 
 ## Configuration

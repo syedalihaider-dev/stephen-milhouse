@@ -16,7 +16,7 @@ type Props = {
  * A real 3D book in CSS, built from the supplied wraparound cover: front,
  * spine and back are crops of the same artwork, so every face is genuine.
  * Size with `--book-h`; pose with `--ry` / `--rx` / `--rz` (any CSS angle).
- * Proportions come from the cover file (723 × 1024, spine 89).
+ * Proportions come from the cover crops (1080 × 1532, spine 139).
  */
 export default function BookObject({ assets, alt, className, priority, style }: Props) {
   const vars = {
